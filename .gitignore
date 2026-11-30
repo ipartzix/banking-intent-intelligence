@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset files
+data/raw/
+data/processed/
+
+# Model weights and checkpoints
+artifacts/*
+!artifacts/.gitkeep
+checkpoints/
+*.safetensors
+*.gguf
+*.bin
+
+# Experiment outputs
+outputs/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
