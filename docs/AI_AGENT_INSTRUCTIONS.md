@@ -312,41 +312,98 @@ Do not mark a task complete based only on intention or code generation; require 
 
 ## 15. Current known project state — verify before acting
 
-The following state was recorded during project setup. Check the working tree and files before relying on it:
+The following is the latest recorded project state. Treat `docs/PROJECT_LOG.md` as the chronological source of truth and inspect the actual repository before relying on this summary.
+
+### Repository foundation
 
 - GitHub repository: `ipartzix/banking-intent-intelligence`.
-- Python package initialized with `uv` and Python 3.11.
-- `pyproject.toml` defines distribution `banking-intent`, import package `banking_intent`, and CLI entry point `banking-intent`.
-- Initial CLI supports `--help` and `--version`.
-- Pytest and Ruff are configured.
-- A package-version test exists.
-- The repository's package directories and starter structure have been created.
-- Raw CSVs are located at `data/raw/train.csv` and `data/raw/test.csv`.
-- The CSVs have not yet been validated in the recorded project state.
-- Earlier setup checks reported Ruff passing and one Pytest test passing. Re-run checks to confirm current state.
-- `docs/PROJECT_LOG.md` and this instruction file must be checked in the actual repository; do not assume a draft has been saved.
+- Python distribution: `banking-intent`.
+- Python import package: `banking_intent`.
+- CLI command: `banking-intent`.
+- Development environment: Pop!_OS, Python 3.11, `uv`, and Zed.
+- Git history reconciliation was completed and pushed. Verify the current Git state before making changes.
+
+### Phase 0 — Repository and package foundation
+
+**Status: Completed.**
+
+The initial repository/package foundation, development tooling, and starter structure were established. Consult the project log for implementation and verification details.
+
+### Phase 1 — Dataset engineering
+
+**Status: Completed.**
+
+- Banking77 official training and test CSV files were inspected and validated.
+- Dataset loading, validation, distribution inspection, and reproducible splitting were implemented.
+- The official test split remains separate from training and validation.
+- A stratified validation split was generated from the official training data using seed 42.
+- Dataset pipeline documentation was created in `docs/DATASET_PIPELINE.md`.
+- Tests, Ruff checks, and formatting checks were reported passing.
+
+Recorded dataset details:
+- Training split: 10,003 rows.
+- Official test split: 3,080 rows.
+- Both splits contain 77 categories.
+- Training/validation splitting uses the official training data only.
+
+### Phase 2 — Exploratory data analysis
+
+**Status: In progress.**
+
+Completed:
+- Text-length analysis was implemented in `src/banking_intent/data/text_analysis.py`.
+- Tests were added in `tests/test_data_text_analysis.py`.
+- Focused tests: 8 passed.
+- Full test suite: 39 passed.
+- Ruff lint and formatting checks passed.
+
+Pending:
+- Intent distribution visualization.
+- Class imbalance interpretation.
+- Representative text characteristics.
+- Reproducible EDA report.
+
+Do not assume pending items are complete without inspecting their implementation and verification results.
 
 ## 16. Immediate next task
 
-After this file is saved in the repository and the owner confirms it, continue with exactly one task:
+Read `docs/PROJECT_LOG.md` and identify its single next task before implementation.
 
-**Inspect and validate the existing Banking77 CSV files** at `data/raw/train.csv` and `data/raw/test.csv`.
+The latest recorded next task is:
 
-The first inspection should report, without modifying the data:
-- Whether both files exist and can be read.
-- Shape/row count.
-- Column names and data types.
-- Missing values per column.
-- Duplicate rows.
-- A few representative rows.
-- Number of unique labels and train/test label overlap, based on the actual label column discovered.
+### Intent Distribution Visualization
 
-Do not start preprocessing, splitting, model training, or EDA visualizations until this inspection is reviewed and the next step is approved.
+**Objective:** Create a reproducible visualization of Banking77 intent-category frequencies using only the official training split.
 
----
+Requirements:
+
+1. Use only training data.
+2. Visualize message counts across all 77 intent categories.
+3. Make category labels readable.
+4. Preserve exact original Banking77 category names.
+5. Use a reproducible plotting implementation.
+6. Save the visualization under `reports/`.
+7. Add tests for reusable visualization-supporting logic where appropriate.
+
+Constraints:
+
+- Do not use the official test split.
+- Do not introduce model training.
+- Do not change the approved research methodology.
+- Verify all 77 categories and the generated output before marking the task complete.
+- Do not begin another EDA task until this task is completed and verified.
+
+Before implementation:
+
+1. Read `docs/PROJECT_LOG.md` and this file.
+2. Inspect `git status`.
+3. Inspect existing EDA implementation.
+4. Confirm that the visualization task is still pending.
+5. Explain the engineering purpose and proposed implementation.
+6. Work on this task only.
 
 ## 17. Standard prompt for a new AI session
 
 Paste this prompt when starting work with another AI assistant:
 
-> You are contributing to the `banking-intent-intelligence` ML engineering research project. First read `docs/AI_AGENT_INSTRUCTIONS.md`, `docs/PROJECT_LOG.md`, and the relevant project documentation. Inspect the actual repository state and `git status`; do not assume planned work is complete. Preserve the research question and approved comparison methodology. Work on one task at a time: explain the task, implement only that task, provide exact verification steps, review the actual results, and update the project log only after verification. Use Pop!_OS, Python 3.11, `uv`, and Zed. Do not switch tools or alter the experiment design without explaining the reason and obtaining approval. Never invent metrics, command outputs, file contents, or completion status. The next recorded task is read-only inspection and validation of the existing `data/raw/train.csv` and `data/raw/test.csv` files; do not redownload them. Ask for the minimum required output and wait before proceeding.
+> You are contributing to the `banking-intent-intelligence` ML engineering research project. First read `docs/AI_AGENT_INSTRUCTIONS.md`, `docs/PROJECT_LOG.md`, and relevant project documentation. Inspect the actual repository state and `git status`; do not assume planned work is complete. Preserve the research question and approved comparison methodology. Work on exactly one task at a time: explain its engineering purpose, inspect existing implementation, implement only that task, provide exact verification steps, review actual results, and update the project log only after verification. Use Pop!_OS, Python 3.11, `uv`, and Zed. Never invent metrics, command outputs, file contents, or completion status. Identify the next task from the latest project log rather than relying on an old handoff. The last recorded next task is Intent Distribution Visualization using only the official Banking77 training split. Verify that it remains pending before starting. Do not begin another task until it is completed and verified.

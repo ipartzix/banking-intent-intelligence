@@ -4,7 +4,7 @@
 **GitHub:** https://github.com/ipartzix/banking-intent-intelligence
 **Last updated:** 1 December 2026
 **Current phase:** Phase 2 — Exploratory Data Analysis
-**Project status:** Phase 1 — Dataset Engineering completed; Phase 2 — Exploratory Data Analysis pending.
+**Project status:** Phase 1 — Dataset Engineering completed; Phase 2 — Exploratory Data Analysis in progress.
 
 > This document is the chronological engineering record of the project. It records verified implementation, decisions, command results, and the next task. Planned work must not be represented as completed work.
 
@@ -196,18 +196,6 @@ They must not be normalized.
 
 **Verification reported:**
 
-```bash
-uv sync
-uv run banking-intent --help
-uv run banking-intent --version
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest
-git check-ignore .pytest_cache .ruff_cache
-```
-
-Results:
-
 - CLI help displayed correctly.
 - CLI version returned `banking-intent 0.1.0`.
 - Ruff checks passed.
@@ -215,7 +203,7 @@ Results:
 - Initial test suite: 1 passed.
 - Cache directories were confirmed ignored.
 
-**Git:** Foundation work was committed and pushed according to the owner's earlier confirmation.
+**Git:** Foundation work was committed and pushed according to the owner's confirmation.
 
 **Status:** Completed.
 
@@ -290,30 +278,30 @@ Results:
 
 **Verified dataset statistics:**
 
-| Metric              | Training |  Test |
-| ------------------- | -------: | ----: |
-| Messages            |   10,003 | 3,080 |
-| Categories          |       77 |    77 |
-| Minimum class count |       35 |    40 |
-| Maximum class count |      187 |    40 |
-| Mean class count    |   129.91 | 40.00 |
-| Median class count  |      127 |    40 |
-| Imbalance ratio     |     5.34 |  1.00 |
+| Metric | Training | Test |
+|---|---:|---:|
+| Messages | 10,003 | 3,080 |
+| Categories | 77 | 77 |
+| Minimum class count | 35 | 40 |
+| Maximum class count | 187 | 40 |
+| Mean class count | 129.91 | 40.00 |
+| Median class count | 127 | 40 |
+| Imbalance ratio | 5.34 | 1.00 |
 
 Smallest training classes:
 
-| Intent                     | Count |
-| -------------------------- | ----: |
-| `contactless_not_working`  |    35 |
-| `virtual_card_not_working` |    41 |
-| `card_acceptance`          |    59 |
-| `card_swallowed`           |    61 |
+| Intent | Count |
+|---|---:|
+| `contactless_not_working` | 35 |
+| `virtual_card_not_working` | 41 |
+| `card_acceptance` | 59 |
+| `card_swallowed` | 61 |
 
 Largest training class:
 
-| Intent                     | Count |
-| -------------------------- | ----: |
-| `card_payment_fee_charged` |   187 |
+| Intent | Count |
+|---|---:|
+| `card_payment_fee_charged` | 187 |
 
 Additional findings:
 
@@ -347,27 +335,17 @@ Additional findings:
 
 **Verified integration results:**
 
-| Check                                    |    Result |
-| ---------------------------------------- | --------: |
-| Training messages                        |     9,002 |
-| Validation messages                      |     1,001 |
-| Training categories                      |        77 |
-| Validation categories                    |        77 |
-| Training/validation overlap              |         0 |
-| Original training messages accounted for |    10,003 |
-| Official test file                       | Unchanged |
+| Check | Result |
+|---|---:|
+| Training messages | 9,002 |
+| Validation messages | 1,001 |
+| Training categories | 77 |
+| Validation categories | 77 |
+| Training/validation overlap | 0 |
+| Original training messages accounted for | 10,003 |
+| Official test file | Unchanged |
 
 **Latest reported verification:**
-
-```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest -q
-git diff --check
-git diff --cached --check
-```
-
-Results:
 
 - Ruff: all checks passed.
 - Formatting: 22 files already formatted.
@@ -375,7 +353,7 @@ Results:
 - Real Banking77 integration check: passed.
 - Git whitespace checks: passed.
 
-**Status:** Implementation completed.
+**Status:** Completed.
 
 ### 1 December 2026 — Dataset Pipeline Documentation
 
@@ -406,7 +384,43 @@ Results:
 
 **Status:** Completed.
 
-**Git:** Documentation and project-log changes remain uncommitted. No commit or push reported.
+**Git:** Documentation and project-log changes were reported as uncommitted at the corresponding stage.
+
+### 1 December 2026 — Text Length Analysis
+
+**Task:** Implement reusable text-length analysis for the Banking77 dataset.
+
+**Engineering objective:**
+
+Measure message length characteristics globally and per intent category to support reproducible exploratory data analysis.
+
+**Work completed:**
+
+- Implemented reusable text-length analysis in the data package.
+- Calculated character and whitespace-separated word counts.
+- Calculated minimum, maximum, mean, and median length statistics.
+- Generated per-category message counts, character totals, and word totals.
+- Preserved exact Banking77 category labels.
+- Added input validation for empty datasets and invalid text/category values.
+- Ensured the analysis does not mutate the input dataset.
+- Avoided introducing additional dependencies.
+
+**Files created:**
+
+- `src/banking_intent/data/text_analysis.py`
+- `tests/test_data_text_analysis.py`
+
+**Verification reported by owner:**
+
+- Dedicated tests: 8 passed.
+- Full test suite: 39 passed.
+- Ruff lint: passed.
+- Initial formatting differences were corrected using Ruff.
+- Final Ruff formatting check: passed.
+
+**Status:** Completed and locally verified.
+
+**Git:** Both implementation files remain untracked in the latest reported repository state. No commit or push of these files has been reported.
 
 ---
 
@@ -414,7 +428,7 @@ Results:
 
 ### Phase 0 — Repository and Package Foundation
 
-**Status: Completed**
+**Status: Completed.**
 
 Python package, CLI, Git setup, development tooling, and initial tests are established.
 
@@ -422,14 +436,14 @@ Python package, CLI, Git setup, development tooling, and initial tests are estab
 
 **Status: Completed.**
 
-| Component                      | Status    |
-| ------------------------------ | --------- |
-| Dataset loader                 | Completed |
-| Dataset validation             | Completed |
-| Class distribution analysis    | Completed |
-| Stratified validation split    | Completed |
-| Tests                          | Passed    |
-| Ruff lint and formatting       | Passed    |
+| Component | Status |
+|---|---|
+| Dataset loader | Completed |
+| Dataset validation | Completed |
+| Class distribution analysis | Completed |
+| Stratified validation split | Completed |
+| Dataset tests | Passed |
+| Ruff lint and formatting | Passed |
 | Dataset pipeline documentation | Completed |
 
 **Implemented source files:**
@@ -453,62 +467,108 @@ tests/
 └── test_data_splitting.py
 ```
 
-### Git state — 1 December 2026
+### Phase 2 — Exploratory Data Analysis
 
-The owner reported:
+**Status: In Progress.**
 
-```text
-On branch main
-Your branch and 'origin/main' have diverged,
-and have 1 and 1 different commits each.
+| Component | Status |
+|---|---|
+| Text-length analysis implementation | Completed |
+| Text-length analysis tests | Passed |
+| Intent distribution visualization | Pending |
+| Class imbalance interpretation | Pending |
+| Representative text characteristics | Pending |
+| Reproducible EDA report | Pending |
 
-nothing to commit, working tree clean
-```
-
-Local commit:
-
-```text
-42456dd feat(data): implement Banking77 dataset pipeline
-```
-
-Remote commit:
+**Implemented source file:**
 
 ```text
-93bcb78 feat(data): implement Banking77 dataset pipeline
+src/banking_intent/data/text_analysis.py
 ```
 
-Both commit trees were verified as identical:
+**Implemented test file:**
 
 ```text
-309a7edb3490be36cc47a3455ff6ffe4254b6a37
-309a7edb3490be36cc47a3455ff6ffe4254b6a37
+tests/test_data_text_analysis.py
 ```
 
-**Interpretation:** The local and remote commits contain identical file snapshots but have different commit identities. Branch reconciliation remains pending.
+**Verification reported by owner:**
 
-No merge, rebase, reset, force push, or other history-changing operation is recorded as completed.
+- Dedicated text-analysis tests: 8 passed.
+- Full test suite: 39 passed.
+- Ruff lint: passed.
+- Ruff formatting: passed.
+
+**Data integrity constraints:**
+
+- Exploratory analysis uses the official Banking77 training split.
+- The official test split remains excluded from exploratory analysis, model development, and tuning.
+- Original Banking77 intent labels must remain unchanged.
+
+### Git State — 1 December 2026
+
+**Latest verified commit:**
+
+```text
+f65dde4 merge: reconcile local and remote main histories
+```
+
+**Latest reported working-tree state:**
+
+```text
+## main...origin/main
+ M docs/PROJECT_LOG.md
+?? src/banking_intent/data/text_analysis.py
+?? tests/test_data_text_analysis.py
+```
+
+**Repository status:**
+
+- Local `main` and remote `origin/main` were confirmed synchronized at `f65dde4`.
+- The previous local/remote history divergence was reconciled.
+- `docs/PROJECT_LOG.md` has uncommitted modifications.
+- The text-analysis implementation and test files remain untracked.
+- No commit or push of the current text-length analysis changes has been reported.
+
+**Git status:** Branches synchronized; current working-tree changes not yet committed.
 
 ---
 
+
 ## 7. Next Single Task
 
-### Exploratory Data Analysis of Banking77
+### Intent Distribution Visualization
 
 **Status:** Pending.
 
-**Objective:** Analyze Banking77 text characteristics and intent distributions to inform subsequent baseline modeling.
+**Objective:** Create a reproducible visualization of Banking77 intent-category frequencies using the official training split.
 
-The EDA task will cover:
+**Engineering requirements:**
 
-1. Text length statistics and distributions.
-2. Intent frequency visualization.
-3. Class imbalance interpretation.
-4. Representative text characteristics.
-5. A reproducible EDA report saved under `reports/`.
+1. Use only the training data.
+2. Visualize message counts across all 77 intent categories.
+3. Make category labels readable.
+4. Preserve the exact original Banking77 category names.
+5. Use a reproducible plotting implementation.
+6. Save the generated visualization under `reports/`.
+7. Add tests for any reusable visualization-supporting logic where appropriate.
 
-Use the training data for exploratory analysis. Keep the official test split out of model development and tuning.
+**Constraints:**
 
-Do not begin classical ML baseline implementation until EDA is completed and documented.
+- Do not use the official test split.
+- Do not introduce model training in this task.
+- Do not change the approved research methodology.
+- Verify the visualization and generated output before marking the task completed.
+
+**Completion criteria:**
+
+- Visualization generated successfully.
+- All 77 categories represented.
+- Output saved under `reports/`.
+- Relevant checks and tests pass.
+
+Do not begin another EDA task until this task is completed and verified.
+
 
 ---
 
