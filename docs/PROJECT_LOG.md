@@ -470,3 +470,113 @@ Append a new entry whenever work is completed.
 ## **Next task:**
 
 ## **Current project status:**
+### Session — 2026-12-01
+
+**Phase:** Phase 1 — Dataset Engineering
+
+**Objective:** Implement and verify Banking77 dataset validation using the existing official CSV files.
+
+## Completed
+
+- Implemented dataset loading and validation checks.
+- Validated train and test CSV readability and required columns.
+- Confirmed 77 categories in both splits.
+- Checked missing text and category values.
+- Checked duplicate rows and duplicate messages.
+- Checked train/test category consistency.
+- Checked exact text overlap between train and test.
+- Preserved the original label strings.
+- Added nine dataset validation tests.
+
+## Files created or modified
+
+- `src/banking_intent/data/validation.py`
+- `tests/test_data_validation.py`
+
+## Commands executed
+
+```bash
+uv run ruff format .
+uv run ruff format --check .
+uv run ruff check .
+uv run pytest -v
+uv run python -m banking_intent.data.validation
+git diff --check
+git status --short
+```
+
+## Verification
+
+- Formatting: Passed — 16 files already formatted.
+- Ruff: Passed.
+- Tests: 10 passed.
+- Dataset validation: 18 passed, 0 failed, 2 warnings.
+- Git whitespace check: Passed.
+
+## Issues encountered
+
+- Ruff formatting initially failed; corrected using `uv run ruff format .`.
+- Two unusual label strings were reported. They were preserved without normalization.
+
+## Decisions made
+
+- Existing CSV files were used; no unnecessary redownload was performed.
+- The official test split was not modified.
+- Label normalization remains deferred until the authoritative label representation is confirmed.
+
+## Git
+
+- New files remain untracked.
+- No commit or push performed.
+
+## Next task
+
+Pending owner approval: implement the dataset acquisition/loading pipeline described in the project log, without unnecessarily redownloading existing validated CSV files.
+
+## Current project status
+
+Dataset validation implementation completed and verified. Phase 1 remains in progress.
+
+
+
+### Session — 2026-12-01
+
+**Phase:** Phase 1 — Dataset Engineering
+
+**Objective:** Implement a reusable local Banking77 dataset loader.
+
+**Completed:**
+- [x] Implemented a reusable loader for train and test CSV files.
+- [x] Reused the existing CSV parsing implementation.
+- [x] Added tests for successful loading.
+- [x] Added tests for missing train and test files.
+- [x] Verified that loading does not modify source CSV files.
+- [x] Confirmed the loader works with the existing official dataset files.
+
+**Files created:**
+- `src/banking_intent/data/loader.py`
+- `tests/test_data_loader.py`
+
+**Verification:**
+- Ruff lint: passed.
+- Ruff formatting: passed.
+- Pytest: 14 tests passed.
+- Actual dataset loading: 10,003 train rows and 3,080 test rows.
+- Both splits contain 77 categories.
+- `git diff --check`: passed.
+
+**Dependencies:** No new dependencies added.
+
+**Git:**
+- Commit: Not created.
+- Push: Not performed.
+
+**Issues encountered:** None.
+
+**Decision:** Reuse the existing local CSV files. Do not redownload the dataset.
+
+**Next task:** Begin dataset exploratory analysis, starting with class distribution.
+
+**Current project status:** Dataset loading and validation implemented and verified. Exploratory analysis remains pending.
+
+
