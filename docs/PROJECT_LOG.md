@@ -1,144 +1,200 @@
-# Banking Intent Intelligence — Project Log & AI Handoff
+# Banking Intent Intelligence — Project Log
 
 **Repository:** `ipartzix/banking-intent-intelligence`
-**Project status:** Phase 0 completed; Phase 1 dataset engineering in progress.
+**GitHub:** https://github.com/ipartzix/banking-intent-intelligence
 **Last updated:** 1 December 2026
-**Purpose:** Maintain the verified project history, technical decisions, current implementation state, and handoff context for future AI-assisted development.
+**Current phase:** Phase 2 — Exploratory Data Analysis
+**Project status:** Phase 1 — Dataset Engineering completed; Phase 2 — Exploratory Data Analysis pending.
 
-> **State accuracy:** This log records work and command outputs reported by the project owner. It does not imply that uncommitted local changes have been committed or pushed. Always inspect the live repository and Git status before making changes.
+> This document is the chronological engineering record of the project. It records verified implementation, decisions, command results, and the next task. Planned work must not be represented as completed work.
 
 ---
 
-## 1. Project Overview
+## 1. Project Objective
 
-**Project name:** Banking Intent Intelligence
-**Repository:** `https://github.com/ipartzix/banking-intent-intelligence`
+Build an end-to-end banking customer intent classification system using the Banking77 dataset containing 77 intent classes.
 
-### Objective
+The project investigates whether a small, task-specialized language model can provide competitive banking intent classification while offering practical advantages in inference efficiency, deployment cost, memory usage, and independence from external inference APIs.
 
-Build an end-to-end banking customer intent classification system using:
+The central research question is:
 
-- The Banking77 dataset with 77 intent classes.
-- `Qwen/Qwen3-0.6B` as the small language model.
-- LoRA fine-tuning using Hugging Face PEFT.
-- Classical machine-learning baselines.
-- A hosted Gemini Flash / Flash-Lite comparison.
-- Evaluation, error analysis, and experiment tracking.
-- FastAPI for inference, Gradio for the UI, Docker for containerization.
-- Hugging Face for model hosting and deployment.
+**Can Qwen3-0.6B, fine-tuned with LoRA on Banking77, achieve competitive or superior intent classification performance compared with a hosted general-purpose LLM baseline?**
 
-The project should demonstrate practical ML engineering, reproducible experimentation, model evaluation, and deployment, not only model training.
+The comparison includes:
 
-### Research objective
+- TF-IDF + Logistic Regression.
+- TF-IDF + Multinomial Naive Bayes.
+- Frozen `Qwen/Qwen3-0.6B`.
+- LoRA-fine-tuned `Qwen/Qwen3-0.6B`.
+- Google's Gemini Flash or Flash-Lite.
 
-Empirically compare classical ML approaches, a frozen small language model, a LoRA-fine-tuned small language model, and a hosted Gemini baseline for banking intent classification.
+The engineering scope includes reproducible experiments, evaluation, error analysis, inference, API development, UI development, containerization, and deployment.
 
-The research must not assume in advance that Qwen, LoRA, Gemini, or a classical baseline will perform best. Conclusions must be based on measured results.
+No model is assumed to be the winner. Conclusions must come from measured results.
 
-### Approved comparison methodology
+---
 
-- Use the official Banking77 training and test splits.
-- Preserve the official test split. Do not train, tune, early-stop, or iteratively select models using official test examples.
-- Create a stratified validation split from the official training data using a fixed seed for development and model selection.
-- For the approved model comparison, sample a fixed set of 400 messages once from the official test split using seed `42`.
-- Preserve the sampled example IDs and order, and use exactly the same 400 examples for all compared models and scaling runs.
+## 2. Approved Research Methodology
+
+### Dataset
+
+- Dataset: Official Banking77.
+- Intent classes: 77.
+- Training file: `data/raw/train.csv`.
+- Test file: `data/raw/test.csv`.
+- Existing local dataset files must be reused unless a specific issue requires reacquisition.
+
+### Training and validation split
+
+| Parameter             | Approved configuration  |
+| --------------------- | ----------------------- |
+| Source                | Official training split |
+| Training portion      | 90%                     |
+| Validation portion    | 10%                     |
+| Method                | Stratified sampling     |
+| Stratification column | `category`              |
+| Random seed           | 42                      |
+| Official test split   | Untouched               |
+
+### Cross-model evaluation
+
+- Sample exactly 400 messages from the official test split once, using seed `42`.
+- Preserve sample IDs and order.
+- Use the same 400 examples for every compared model and scaling experiment.
 - Evaluate training-data fractions of 10%, 25%, 50%, and 100%.
-- The Gemini prompt includes the 77 allowed intent labels. The Qwen inference prompt does not.
-- Keep the full official test set distinct from the fixed 400-message comparison subset. Clearly identify which evaluation a reported result represents.
-- **Sample-size caveat:** the 400-message sample averages about 5.2 messages per class (400 / 77), so per-class results on it will be noisy. Report this in the limitations.
-- **Small-class caveat:** the smallest training classes are `contactless_not_working` (35), `virtual_card_not_working` (41), `card_acceptance` (59) and `card_swallowed` (61). At a 10% fraction they will have only a few examples each, so the 10% run will be noisy on them.
+- Keep the full official test set distinct from the 400-message comparison subset.
 
-Record exact model identifiers/revisions, sample IDs, predictions, metrics, prompt/template, token counts, latency, cost, hardware, software versions, and failures. Do not fabricate or estimate results.
+### Evaluation limitations
+
+- The 400-example sample averages approximately 5.2 examples per intent class (400 / 77). Per-class metrics will therefore have substantial sampling uncertainty.
+- The smallest training classes contain relatively few examples. At the 10% training-data fraction, some classes will have only a small number of training examples, making results for those classes less stable.
+
+### Prompt design
+
+- Gemini receives the 77 valid intent labels in its prompt.
+- Fine-tuned Qwen inference does not receive the full label list.
+- This difference is intentional in the approved comparison methodology and must be acknowledged when interpreting results.
+
+### Evaluation integrity
+
+- Preserve original Banking77 label strings.
+- Compare predictions and reference labels using exact string matching.
+- Do not normalize case or punctuation.
+- Record model identifiers, revisions, prompts, predictions, metrics, token usage, latency, cost assumptions, hardware, software versions, and failures.
+- Never use the official test split for training, tuning, early stopping, or iterative model selection.
 
 ---
 
-## 2. Development Environment
+## 3. Development Environment
 
-| Component | Configuration |
-|---|---|
-| Operating system | Pop!_OS |
-| IDE | Zed |
-| Python | 3.11 |
-| Package manager | `uv` |
-| Version control | Git |
-| Repository hosting | GitHub |
-| Local machine | Dell Latitude 3480 |
-| Processor | Intel Core i5-6200U |
-| RAM | 8 GB |
-| Dedicated GPU | Not available |
+| Component                 | Configuration             |
+| ------------------------- | ------------------------- |
+| Operating system          | Pop!_OS                   |
+| IDE                       | Zed                       |
+| Python                    | 3.11                      |
+| Python version constraint | `>=3.11,<3.12`            |
+| Package manager           | `uv`                      |
+| Version control           | Git                       |
+| Repository hosting        | GitHub                    |
+| Local machine             | Dell Latitude 3480        |
+| Processor                 | Intel Core i5-6200U       |
+| RAM                       | 8 GB                      |
+| Dedicated GPU             | Not available             |
+| Remote training           | Kaggle GPU / Google Colab |
 
 ### Hardware constraints
 
-- Use the local machine for development, classical ML, data inspection, tests, API development, and documentation.
-- Use Kaggle GPU or Google Colab for transformer fine-tuning.
-- Avoid installing large GPU-training dependencies locally without a clear need.
-- Do not commit datasets, model weights, or checkpoints to Git.
-
----
-
-## 3. Naming Conventions
-
-| Component | Name |
-|---|---|
-| GitHub repository | `banking-intent-intelligence` |
-| Python distribution | `banking-intent` |
-| Python package | `banking_intent` |
-| CLI command | `banking-intent` |
+- Use the local machine for development, data inspection, classical ML where feasible, API development, tests, and documentation.
+- Use a remote GPU environment for transformer fine-tuning.
+- Avoid unnecessary large GPU-training dependencies locally.
+- Never commit raw datasets, model weights, checkpoints, credentials, or secrets.
 
 ---
 
 ## 4. Technical Decisions
 
-| Area | Decision |
-|---|---|
-| Dataset | Official Banking77 |
-| Number of intent classes | 77 |
-| Small language model | `Qwen/Qwen3-0.6B` |
-| Fine-tuning | LoRA |
-| Fine-tuning library | Hugging Face PEFT |
-| Classical baseline 1 | TF-IDF + Logistic Regression |
-| Classical baseline 2 | TF-IDF + Multinomial Naive Bayes |
-| Hosted baseline | Gemini Flash / Flash-Lite |
-| API | FastAPI |
-| UI | Gradio |
-| Containerization | Docker |
-| Experiment environment | Kaggle GPU / Google Colab for GPU work |
-| Deployment target | Hugging Face Spaces |
-| Development workflow | GitHub + `uv` |
+| Component             | Decision                         |
+| --------------------- | -------------------------------- |
+| GitHub repository     | `banking-intent-intelligence`    |
+| Python distribution   | `banking-intent`                 |
+| Python import package | `banking_intent`                 |
+| CLI                   | `banking-intent`                 |
+| Dataset               | Banking77                        |
+| Small language model  | `Qwen/Qwen3-0.6B`                |
+| Fine-tuning           | LoRA                             |
+| Fine-tuning library   | Hugging Face PEFT                |
+| Classical baseline 1  | TF-IDF + Logistic Regression     |
+| Classical baseline 2  | TF-IDF + Multinomial Naive Bayes |
+| Hosted baseline       | Google Gemini Flash / Flash-Lite |
+| API                   | FastAPI                          |
+| UI                    | Gradio                           |
+| Containerization      | Docker                           |
+| Deployment target     | Hugging Face Spaces              |
+| Dependency management | `uv`                             |
 
-These are the current project decisions. Any proposed change must be justified and documented before implementation.
+### Dataset-specific decisions
 
-### Dataset acquisition decision
+1. Existing official CSV files are reused.
+2. A dataset downloader is not currently required.
+3. No additional dataset-loading dependency was necessary for the implemented pipeline.
+4. Original category strings are preserved exactly.
+5. The official test split is read-only.
+6. The validation split is generated exclusively from official training data.
 
-The official CSV files already exist locally at `data/raw/train.csv` and `data/raw/test.csv`. The project instructions say not to download them again unless the owner reports a problem or a reproducibility check requires it. The implementation therefore reads the existing files. A downloader module and a dataset-specific loading dependency have not been added; they are deferred, not completed.
+Two unusual labels are valid dataset categories:
 
-### Label handling decision
+- `Refund_not_showing_up`
+- `reverted_card_payment?`
 
-Original Banking77 label strings are preserved exactly. Two labels look unusual but are confirmed real classes with normal counts: `Refund_not_showing_up` (162 train, 40 test) and `reverted_card_payment?` (161 train, 40 test). All label comparison in evaluation uses exact string matching.
+They must not be normalized.
 
 ---
 
-## 5. Completed Work
+## 5. Chronological Engineering Log
 
-### Phase 0 — Repository and Package Foundation
+### 25 November 2026 — Project Research Direction
 
-**Status: Completed**
+**Task:** Define the project's ML research direction.
 
-- [x] Selected repository name; created and cloned the GitHub repository.
-- [x] Connected Git remote through SSH.
-- [x] Created, committed and pushed the initial README.
-- [x] Initialized Python package using `uv init --package`.
-- [x] Installed and pinned Python 3.11 through `uv`.
-- [x] Configured project metadata and CLI entry point in `pyproject.toml`.
-- [x] Created package initialization file and initial package test.
-- [x] Installed pytest and Ruff; configured linting, formatting and pytest.
-- [x] Created `.gitignore`; verified cache directories are ignored.
-- [x] Created initial source package structure and data/artifacts placeholders.
-- [x] Verified CLI help and version commands, lint, formatting and the initial test suite.
+**Work recorded:**
 
-#### Phase 0 verification
+- Evaluated potential ML engineering project directions.
+- Selected the small-model versus hosted-LLM comparison as the project direction.
+- Established Banking77 intent classification as the task.
 
-Commands reported as successful:
+**Status:** Completed.
+
+### 29 November 2026 — Repository Selection
+
+**Task:** Finalize the project identity.
+
+**Work recorded:**
+
+- Selected `banking-intent-intelligence` as the repository name.
+- Established the project direction around Banking77, Qwen, LoRA, classical baselines, and hosted-model comparison.
+
+**Status:** Completed.
+
+### 30 November 2026 — Repository and Package Foundation
+
+**Task:** Establish the Python project and development tooling.
+
+**Work recorded:**
+
+- Created and cloned the GitHub repository.
+- Configured the Git remote through SSH.
+- Created the initial README.
+- Initialized the Python package using `uv init --package`.
+- Configured Python 3.11.
+- Configured package metadata and CLI entry point.
+- Created the initial package structure.
+- Installed pytest and Ruff.
+- Configured linting, formatting, and tests.
+- Created `.gitignore`.
+- Verified ignored cache directories.
+- Verified CLI help and version commands.
+
+**Verification reported:**
 
 ```bash
 uv sync
@@ -150,618 +206,354 @@ uv run pytest
 git check-ignore .pytest_cache .ruff_cache
 ```
 
-Reported results: CLI help displayed correctly; version returned `banking-intent 0.1.0`; Ruff and formatting checks passed; 1 test passed; `.pytest_cache` and `.ruff_cache` confirmed ignored.
+Results:
 
-#### Phase 0 Git history
+- CLI help displayed correctly.
+- CLI version returned `banking-intent 0.1.0`.
+- Ruff checks passed.
+- Formatting check passed.
+- Initial test suite: 1 passed.
+- Cache directories were confirmed ignored.
 
-Observed in `git log` on 1 Dec 2026:
+**Git:** Foundation work was committed and pushed according to the owner's earlier confirmation.
 
-```text
-c83c269 docs: add project progress log and AI handoff   (HEAD -> main, origin/main)
-6a7635f chore: initialize Python package and development tooling
-f733a96 feat(docs): add initial README
-```
+**Status:** Completed.
 
----
+### 1 December 2026 — Banking77 Dataset Validation
 
-## 6. Current Repository Structure
+**Task:** Implement dataset integrity checks.
 
-Known structure, updated for the data modules and tests reported as implemented. Verify with `find` before relying on it.
+**Work performed:**
 
-```text
-banking-intent-intelligence/
-├── artifacts/
-│   └── .gitkeep
-├── configs/
-├── data/
-│   ├── raw/
-│   │   ├── train.csv
-│   │   └── test.csv
-│   └── README.md
-├── docs/
-│   ├── AI_AGENT_INSTRUCTIONS.md
-│   └── PROJECT_LOG.md
-├── notebooks/
-├── reports/
-├── scripts/
-├── src/
-│   └── banking_intent/
-│       ├── __init__.py
-│       ├── cli.py
-│       ├── api/
-│       │   └── __init__.py
-│       ├── baselines/
-│       │   └── __init__.py
-│       ├── data/
-│       │   ├── __init__.py
-│       │   ├── loader.py
-│       │   ├── validation.py
-│       │   ├── distribution.py
-│       │   └── splitting.py
-│       ├── evaluation/
-│       │   └── __init__.py
-│       ├── models/
-│       │   └── __init__.py
-│       ├── training/
-│       │   └── __init__.py
-│       └── utils/
-│           └── __init__.py
-├── tests/
-│   ├── test_package.py
-│   ├── test_data_loader.py
-│   ├── test_data_validation.py
-│   ├── test_data_distribution.py
-│   └── test_data_splitting.py
-├── .gitignore
-├── .python-version
-├── README.md
-├── pyproject.toml
-└── uv.lock
-```
+- Validated the required `text` and `category` columns.
+- Checked all 77 categories in both splits.
+- Checked missing and empty values.
+- Checked duplicate rows and messages.
+- Checked train/test category consistency.
+- Checked exact train/test text overlap.
+- Preserved original label strings.
+- Kept source CSV files unchanged.
 
-`data/raw/` is local data and must remain ignored by Git.
+**Files:**
 
----
+- `src/banking_intent/data/validation.py`
+- `tests/test_data_validation.py`
 
-## 7. Current Package Configuration
+**Verification reported:**
 
-- Distribution: `banking-intent`; import: `banking_intent`; version: `0.1.0`
-- Python requirement: `>=3.11,<3.12`; build backend: `uv_build`
-- CLI entry point: `banking-intent = "banking_intent.cli:main"`
-- Development tools: pytest, Ruff (line length 88, target Python 3.11, rules E, F, I, UP)
+- Validation checks: 18 passed, 0 failed, 2 informational warnings.
+- Ruff linting and formatting passed.
+- Tests passed at the corresponding implementation stage.
 
-No runtime dependency was added for the dataset loading, validation or distribution modules. They use the Python standard library and the existing tooling.
+**Decision:** Preserve unusual labels rather than normalizing them.
 
----
+**Status:** Completed.
 
-## 8. Phase Status and Pending Work
+### 1 December 2026 — Reusable Dataset Loader
 
-### Phase 1 — Dataset Engineering
+**Task:** Implement reusable local dataset loading.
 
-**Status: In progress**
+**Work performed:**
 
-#### Objective
+- Implemented loading of the existing official training and test CSV files.
+- Added tests for successful loading, missing files, and source-file preservation.
 
-Establish a reliable, reproducible dataset pipeline for Banking77. Ensure that the official dataset is loaded, validated, analyzed, and split correctly before beginning model development.
+**Files:**
 
-#### Completed
+- `src/banking_intent/data/loader.py`
+- `tests/test_data_loader.py`
 
-- [x] Load the existing official Banking77 training and test CSV files.
-- [x] Inspect dataset columns, row counts, and structure.
-- [x] Validate the required `text` and `category` columns.
-- [x] Validate that all 77 intent classes are present in both splits.
-- [x] Check missing and empty text/category values.
-- [x] Check duplicate rows and duplicate messages within each split.
-- [x] Check train/test category consistency and exact text overlap.
-- [x] Preserve original category strings without normalization.
-- [x] Preserve the official test split; source files are read-only.
-- [x] Implement a reusable local dataset loader.
-- [x] Implement dataset validation checks.
-- [x] Implement class distribution analysis for training and test data.
-- [x] Add tests for loading, validation, and distribution analysis.
-- [x] Run the current test suite and code-quality checks.
-- [x] Implement a reproducible stratified 90/10 validation split using seed 42.
-- [x] Add tests for split reproducibility, stratification, disjointness, and complete row accounting.
+**Verified dataset dimensions:**
 
-#### Pending
+- Training: 10,003 messages.
+- Test: 3,080 messages.
+- Both splits: 77 categories.
 
-- [ ] Document the dataset loading, validation, and splitting pipeline.
-- [ ] Review whether any additional dataset-integrity checks are necessary.
+**Decision:** Reuse existing CSV files; no downloader or additional loading dependency.
 
-#### Approved validation methodology
+**Status:** Completed.
 
-| Parameter | Decision |
-|---|---|
-| Source | Official Banking77 training split |
-| Training portion | 90% |
-| Validation portion | 10% |
-| Splitting method | Stratified sampling |
-| Stratification column | `category` |
-| Random seed | 42 (approved by owner) |
-| Official test split | Untouched |
+### 1 December 2026 — Class Distribution Analysis
 
-**Implementation results:**
+**Task:** Implement class-frequency and imbalance analysis.
 
-- Training subset: 9,002 messages.
-- Validation subset: 1,001 messages.
-- Both subsets contain all 77 intent classes.
-- Training and validation subsets have no overlapping messages.
-- All 10,003 original training messages are accounted for.
-- The official test CSV remains unchanged.
+**Work performed:**
 
-**Important dataset separation rules:**
+- Implemented per-category frequency analysis.
+- Added minimum, maximum, mean, median, and imbalance ratio calculations.
+- Added distribution tests.
 
-1. Create the validation split exclusively from the official training data.
-2. Preserve the official test data without modification.
-3. Never use the official test split for training, hyperparameter tuning, or model selection.
-4. Ensure that training and validation examples do not overlap.
-5. Preserve original intent labels exactly.
-6. Make the split reproducible using the approved fixed seed.
+**Files:**
 
-The validation-split seed is separate from the seed `42` used for the fixed 400-message evaluation subset from the official test data.
+- `src/banking_intent/data/distribution.py`
+- `tests/test_data_distribution.py`
 
-#### Implemented files
+**Verified dataset statistics:**
 
-```text
-│       ├── data/
-│       │   ├── __init__.py
-│       │   ├── loader.py
-│       │   ├── validation.py
-│       │   ├── distribution.py
-│       │   └── splitting.py
-│
-├── tests/
-│   ├── test_package.py
-│   ├── test_data_loader.py
-│   ├── test_data_validation.py
-│   ├── test_data_distribution.py
-│   └── test_data_splitting.py
-```
+| Metric              | Training |  Test |
+| ------------------- | -------: | ----: |
+| Messages            |   10,003 | 3,080 |
+| Categories          |       77 |    77 |
+| Minimum class count |       35 |    40 |
+| Maximum class count |      187 |    40 |
+| Mean class count    |   129.91 | 40.00 |
+| Median class count  |      127 |    40 |
+| Imbalance ratio     |     5.34 |  1.00 |
 
-#### Verified dataset facts
+Smallest training classes:
 
-| Metric | Training | Test |
-|---|---:|---:|
-| Messages | 10,003 | 3,080 |
-| Intent classes | 77 | 77 |
-| Minimum class count | 35 | 40 |
-| Maximum class count | 187 | 40 |
-| Mean class count | 129.91 | 40.00 |
-| Median class count | 127 | 40 |
-| Imbalance ratio (max / min) | 5.34 | 1.00 |
+| Intent                     | Count |
+| -------------------------- | ----: |
+| `contactless_not_working`  |    35 |
+| `virtual_card_not_working` |    41 |
+| `card_acceptance`          |    59 |
+| `card_swallowed`           |    61 |
 
-**Additional observations:**
+Largest training class:
 
-- Both splits contain the same 77 categories.
+| Intent                     | Count |
+| -------------------------- | ----: |
+| `card_payment_fee_charged` |   187 |
+
+Additional findings:
+
 - No missing text or category values were detected.
-- No duplicate rows or duplicate messages were detected within either split.
-- No exact text overlap was detected between training and test data.
+- No duplicate rows or messages were detected within either split.
+- No exact text overlap was detected between training and test.
 - The official test split contains exactly 40 messages per category.
-- The official training split is imbalanced, with class counts ranging from 35 to 187.
-- `Refund_not_showing_up` contains 162 training examples and 40 test examples.
-- `reverted_card_payment?` contains 161 training examples and 40 test examples.
-- These unusual label strings are valid dataset labels and must remain unchanged.
+- `Refund_not_showing_up` has 162 training examples and 40 test examples.
+- `reverted_card_payment?` has 161 training examples and 40 test examples.
 
-**Smallest training classes:**
+**Decision:** Do not rebalance or alter the official dataset.
 
-| Intent | Training examples |
-|---|---:|
-| `contactless_not_working` | 35 |
-| `virtual_card_not_working` | 41 |
-| `card_acceptance` | 59 |
-| `card_swallowed` | 61 |
+**Status:** Completed.
 
-**Largest training class:**
+### 1 December 2026 — Stratified Validation Split
 
-| Intent | Training examples |
-|---|---:|
-| `card_payment_fee_charged` | 187 |
+**Task:** Implement a reproducible training/validation split.
 
-#### Latest verification results
+**Work performed:**
 
-**Date:** 1 December 2026
-**Source:** Owner-reported command output.
+- Implemented a stratified 90/10 split.
+- Used `category` for stratification.
+- Used random seed `42`.
+- Implemented largest-remainder allocation to obtain exactly 1,001 validation messages.
+- Added tests for reproducibility, stratification, disjointness, row accounting, input preservation, and invalid inputs.
 
-| Command | Result |
-|---|---|
-| `uv run ruff check .` | All checks passed |
-| `uv run ruff format --check .` | 21 files already formatted |
-| `uv run pytest -q` | 18 passed |
-| `uv run python -m banking_intent.data.validation` | 18 checks passed, 0 failed, 2 warnings |
-| `uv run python -m banking_intent.data.distribution` | Output matches the recorded dataset statistics |
-
-The two validation warnings concern unusual label strings. They are informational and do not indicate invalid categories.
-
-#### Stratified split verification — 1 December 2026
-
-**Source:** Owner-reported terminal output.
-
-| Command or check | Result |
-|---|---|
-| `uv run ruff check .` | All checks passed |
-| `uv run ruff format --check .` | 22 files already formatted |
-| `uv run pytest -q` | 31 passed |
-| `git diff --check` | Passed |
-| `git diff --cached --check` | Passed |
-| Real Banking77 integration test | Passed |
-
-**Integration results:**
-
-- Training subset: 9,002 messages.
-- Validation subset: 1,001 messages.
-- Training classes: 77.
-- Validation classes: 77.
-- Random seed: 42.
-- Training/validation overlap: 0.
-- Official test file: unchanged.
-- All 10,003 training messages accounted for.
-
-**Implementation files:**
+**Files:**
 
 - `src/banking_intent/data/splitting.py`
 - `tests/test_data_splitting.py`
 
-**Implementation decision:** Use a reproducible stratified split with the largest-remainder allocation method. Preserve original category labels and source dataset contents.
+**Verified integration results:**
 
-**Git:** No commit or push reported.
+| Check                                    |    Result |
+| ---------------------------------------- | --------: |
+| Training messages                        |     9,002 |
+| Validation messages                      |     1,001 |
+| Training categories                      |        77 |
+| Validation categories                    |        77 |
+| Training/validation overlap              |         0 |
+| Original training messages accounted for |    10,003 |
+| Official test file                       | Unchanged |
 
-#### Deferred decisions
-
-The following items are intentionally deferred because they are not currently required:
-
-- Dataset download module: local official CSV files already exist.
-- Additional dataset-loading dependency: the current implementation does not require one.
-
-Reassess these only if a concrete engineering requirement emerges.
-
-
-#### Phase completion criteria
-
-- [x] The reproducible stratified validation split is implemented.
-- [x] All split-related tests pass.
-- [ ] Dataset pipeline documentation is complete.
-- [x] Ruff linting and formatting checks pass.
-- [x] The complete test suite passes.
-- [x] The project log is updated with actual implementation and verification results.
-
-#### Immediate next task
-
-**Document the Banking77 dataset pipeline.**
-
-Document how the project loads, validates, analyzes, and splits the official Banking77 dataset. Include module responsibilities, execution commands, validation rules, and the approved 90/10 split configuration.
-
-Do not begin classical ML baseline implementation until Phase 1 is complete.
-
-### Phase 2 — Exploratory Data Analysis — Not started
-
-- [ ] Dataset statistics report beyond the current class-frequency summary.
-- [ ] Intent distribution visualization.
-- [ ] Text length analysis.
-- [ ] Additional duplicate/cross-split analysis if needed.
-- [ ] Class imbalance analysis and interpretation.
-- [ ] Save EDA findings in reports.
-
-### Phase 3 — Classical ML Baselines — Not started
-
-- [ ] Define reusable preprocessing and label handling.
-- [ ] TF-IDF + Logistic Regression.
-- [ ] TF-IDF + Multinomial Naive Bayes.
-- [ ] Select model settings using validation data only.
-- [ ] Evaluate on the approved evaluation split(s).
-- [ ] Save configurations, predictions and baseline metrics.
-
-### Phase 4 — Transformer Baseline — Not started
-
-- [ ] Inspect and load `Qwen/Qwen3-0.6B`.
-- [ ] Implement a reusable inference pipeline.
-- [ ] Establish frozen-model baseline.
-- [ ] Evaluate with the approved prompt and comparison protocol.
-- [ ] Record model revision, tokenizer, decoding settings, runtime and hardware.
-
-### Phase 5 — LoRA Fine-Tuning — Not started
-
-- [ ] Configure remote GPU training environment.
-- [ ] Prepare a reproducible Kaggle or Colab training notebook.
-- [ ] Inspect model architecture and LoRA target modules.
-- [ ] Implement and validate LoRA configuration.
-- [ ] Validate a small training batch, label mapping, loss masking and loss behavior.
-- [ ] Train using documented settings.
-- [ ] Save adapter, tokenizer/configuration references and training metadata.
-- [ ] Record all training parameters and hardware details.
-
-### Phase 6 — Model Evaluation — Not started
-
-- [ ] Accuracy, macro-F1, weighted-F1.
-- [ ] Per-class precision, recall and F1; confusion matrix.
-- [ ] Error and failure-case analysis; invalid prediction rate.
-- [ ] Inference latency with a documented measurement procedure.
-- [ ] Memory usage where measurable.
-- [ ] Trainable parameter count and percentage for LoRA.
-- [ ] Hosted API token usage and cost where available.
-
-### Phase 7 — Experiment Comparison — Not started
-
-- [ ] Compare classical baselines, frozen Qwen, LoRA, and hosted Gemini Flash / Flash-Lite.
-- [ ] Compare training-data fractions 10%, 25%, 50% and 100%.
-- [ ] Keep the same fixed 400-message sample (seed 42) across models and runs.
-- [ ] Compare LoRA ranks only through controlled experiments.
-- [ ] Analyze failure cases and per-intent behavior.
-- [ ] Document measured findings without assuming a winner.
-
-### Phase 8 — Inference and API — Not started
-
-- [ ] Reusable prediction interface; FastAPI endpoints; input validation.
-- [ ] API tests and usage documentation.
-- [ ] Model loading and error handling appropriate for serving.
-
-### Phase 9 — UI and Deployment — Not started
-
-- [ ] Gradio interface; Docker configuration.
-- [ ] Hugging Face model repository; deployment.
-- [ ] Test deployed inference and document actual runtime constraints.
-
-### Phase 10 — Final Documentation — Not started
-
-- [ ] Architecture, installation, data pipeline, training and deployment documentation.
-- [ ] Evaluation report; experiment methodology and results.
-- [ ] Model and dataset limitations; final README.
-
----
-
-## 9. Important Engineering Rules
-
-1. Keep the project modular and maintainable.
-2. Prefer reusable Python modules over notebook-only implementations.
-3. Use notebooks primarily for experimentation and visualization.
-4. Use `uv` for dependency management.
-5. Maintain Python 3.11 compatibility.
-6. Add tests for important functionality.
-7. Run Ruff and pytest before considering a coding task verified.
-8. Do not commit datasets, model weights, checkpoints, secrets, or generated artifacts that should remain local.
-9. Keep experiments reproducible through fixed random seeds and recorded configurations.
-10. Preserve the official test set for final evaluation.
-11. Do not install large training dependencies locally without a clear requirement.
-12. Document important architectural and experimental decisions.
-13. Do not mark a task complete until it has been implemented and verified by actual command output.
-14. Do not invent metrics, results, file contents, commit hashes, or deployment status.
-15. Do not change the approved comparison methodology without owner approval.
-16. Preserve original Banking77 label strings unless a label mapping is explicitly designed, tested, and documented.
-17. Keep real customer data and private financial information out of third-party model APIs; the hosted comparison uses public benchmark examples only.
-18. **Compare predictions to labels by exact string match.** Do not lowercase, strip punctuation or otherwise normalize predictions or gold labels. `Refund_not_showing_up` and `reverted_card_payment?` would otherwise become impossible to score correctly. The approved external guide's evaluation code lowercases predictions; do not copy that step.
-
----
-
-## 10. Instructions for the Next AI Agent
-
-You are assisting with the development of `ipartzix/banking-intent-intelligence`.
-
-### Before making changes
-
-1. Read `docs/PROJECT_LOG.md` and `docs/AI_AGENT_INSTRUCTIONS.md`.
-2. Inspect the actual repository structure and relevant source files.
-3. Check `git status --short` before editing.
-4. Continue from the latest verified task; do not repeat completed work.
-5. Follow existing technical and experimental decisions unless a justified change is proposed and approved.
-6. Explain the engineering purpose before implementation.
-7. Provide exact commands for Pop!_OS, Python 3.11, `uv`, and Zed.
-8. Work on one task at a time.
-
-### Coding expectations
-
-For every new module: explain its responsibility; inspect existing APIs before designing new interfaces; provide complete, maintainable code; explain important design decisions; include tests; provide exact execution and verification commands; state expected behavior without claiming commands succeeded before the owner supplies output; review actual test/lint/format output before moving on.
-
-### Hardware constraints
-
-The local machine has 8 GB RAM and no dedicated GPU. Keep local development lightweight. Use Kaggle or Colab for GPU-intensive training.
-
-### Git expectations
-
-Before editing, run `git status --short`. After a verified task: review the diff; check for secrets and unintended data/artifact files; run relevant checks; update the project log with actual outcomes; stage only intended files if the owner chooses to commit. Do not commit or push unless the owner explicitly asks or performs the action.
-
-### Methodology reminders
-
-- Use official Banking77 train/test files; do not re-download them without a specific reason.
-- Do not modify or tune against the official test split.
-- Create a stratified validation split from training data using a fixed, documented seed.
-- Use the fixed 400-example test sample (seed 42) for the cross-model comparison; preserve sample IDs and order.
-- Use 10%, 25%, 50% and 100% training-data fractions.
-- Gemini prompt includes the 77 labels; Qwen inference prompt does not.
-- Use exact-match label comparison (rule 18).
-- Record model identifiers, configurations, predictions, metrics, costs, latency and hardware.
-- Do not assume a model will win.
-
----
-
-## 11. Session History
-
-| Date | Work completed | Status |
-|---|---|---|
-| 25 Nov 2026 | Project direction and model comparison planning | Completed |
-| 29 Nov 2026 | Selected final repository name and project direction | Completed |
-| 30 Nov 2026 | GitHub repository and Python package foundation | Completed |
-| 30 Nov 2026 | CLI, pytest, Ruff, Git ignore, and initial structure verification | Completed |
-| 30 Nov 2026 | Package foundation committed and pushed | Completed |
-| 1 Dec 2026 | Dataset validation implementation and checks | Completed |
-| 1 Dec 2026 | Reusable local dataset loader and tests | Completed |
-| 1 Dec 2026 | Class distribution analysis and tests | Completed |
-| 1 Dec 2026 | Verification re-run (lint, format, 18 tests, validation, distribution) and log consolidation | Completed |
-| 1 Dec 2026 | Stratified 90/10 validation split implementation and tests | Completed |
-
-### Session — 2026-12-01: Dataset validation
-
-**Phase:** Phase 1 — Dataset Engineering
-**Objective:** Implement and verify Banking77 dataset validation using the existing official CSV files.
-
-**Completed:** validation checks for readability, required columns, 77 categories per split, missing values, duplicate rows/messages, train/test category consistency and exact text overlap; original label strings preserved; nine validation tests added.
-
-**Files:** `src/banking_intent/data/validation.py`, `tests/test_data_validation.py`
-
-**Commands reported as executed:**
+**Latest reported verification:**
 
 ```bash
-uv run ruff format .
-uv run ruff format --check .
 uv run ruff check .
-uv run pytest -v
-uv run python -m banking_intent.data.validation
+uv run ruff format --check .
+uv run pytest -q
 git diff --check
-git status --short
+git diff --cached --check
 ```
 
-**Verification reported:** formatting passed; Ruff passed; 10 tests passed at that stage; validation 18 passed, 0 failed, 2 warnings; Git whitespace check passed.
+Results:
 
-**Issues:** Ruff formatting initially failed and was corrected with `uv run ruff format .`. Two unusual label strings were reported and preserved.
+- Ruff: all checks passed.
+- Formatting: 22 files already formatted.
+- Pytest: 31 passed.
+- Real Banking77 integration check: passed.
+- Git whitespace checks: passed.
 
-**Decisions:** use existing CSVs; do not modify the official test split; defer label normalization (later resolved: labels preserved, see Section 4).
+**Status:** Implementation completed.
 
-**Git:** No Phase 1 commit or push was reported.
+### 1 December 2026 — Dataset Pipeline Documentation
 
-### Session — 2026-12-01: Local dataset loader
+**Task:** Document the implemented Banking77 dataset pipeline.
 
-**Phase:** Phase 1 — Dataset Engineering
-**Objective:** Implement a reusable local Banking77 dataset loader.
+**Work completed:**
 
-**Completed:** reusable loader for train and test CSVs; reused the existing CSV parsing; tests for successful loading, missing train file, missing test file, and source files not being modified.
+- Documented the responsibilities of the loader, validator, distribution analyzer, and stratified splitter.
+- Documented dataset paths, schema, and observed dimensions.
+- Documented validation checks and warning behavior.
+- Documented class distribution statistics.
+- Explained the stratified 90/10 split, seed 42, and largest-remainder allocation.
+- Documented why the official test split must remain untouched.
+- Added reproducibility and verification commands.
 
-**Files:** `src/banking_intent/data/loader.py`, `tests/test_data_loader.py`
+**File:**
 
-**Verification reported:** Ruff lint and formatting passed; 14 tests passed; loaded 10,003 train and 3,080 test rows with 77 categories each; `git diff --check` passed.
+- `docs/DATASET_PIPELINE.md`
 
-**Dependencies:** none added. **Git:** no commit or push reported. **Issues:** none.
+**Verification reported by owner:**
 
-### Session — 2026-12-01: Class distribution analysis
+- Documentation: 300 lines and seven main sections.
+- Required-topic checks: passed.
+- Final newline and trailing-whitespace checks: passed.
+- `git diff --check`: passed.
+- Existing implementation verification: 31 tests passed and Ruff checks passed.
+- Dataset validation: 18 passed, 0 failed, 2 warnings.
 
-**Phase:** Phase 1 — Dataset Engineering
-**Objective:** Implement and verify Banking77 class distribution analysis.
+**Status:** Completed.
 
-**Completed:** per-class frequencies for train and test; min, max, mean, median and imbalance ratio; four distribution tests.
-
-**Files:** `src/banking_intent/data/distribution.py`, `tests/test_data_distribution.py`
-
-**Commands reported as executed:**
-
-```bash
-uv run ruff format src/banking_intent/data/distribution.py tests/test_data_distribution.py
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest -v
-uv run python -m banking_intent.data.distribution
-```
-
-**Verification reported:** Ruff lint passed; 21 files already formatted (earlier run reported 20); 18 tests passed in 0.10 s; the distribution table was reviewed in full and matches the recorded figures.
-
-**Findings:** `Refund_not_showing_up` (162 train) and `reverted_card_payment?` (161 train) confirmed as real classes with normal counts. Test split is exactly 40 per class.
-
-**Decision:** do not rebalance or alter the dataset; preserve the official test split.
-
-**Git (as of the owner's last `git status`, 07:38 local):** `distribution.py`, `loader.py`, `validation.py` and their three test files show as untracked; no commit of them was reported. `docs/PROJECT_LOG.md` and `docs/AI_AGENT_INSTRUCTIONS.md` no longer appeared as modified/untracked at that point. The commit that included them has not been confirmed.
-
-### Session — 2026-12-01: Stratified validation split
-
-**Phase:** Phase 1 — Dataset Engineering
-
-**Objective:** Create a reproducible stratified training/validation split without modifying the official test dataset.
-
-**Completed:** Implemented a 90/10 stratified split using random seed 42. The split contains 9,002 training rows and 1,001 validation rows, covering all 77 intent classes. Added tests for reproducibility, stratification, row accounting, disjointness, input preservation, and invalid inputs.
-
-**Files:** `src/banking_intent/data/splitting.py`, `tests/test_data_splitting.py`
-
-**Verification reported:** Ruff lint passed; 22 files already formatted; 31 tests passed. Integration checks confirmed zero training/validation overlap and an unchanged official test file.
-
-**Decision:** Use largest-remainder allocation to obtain exactly 1,001 validation rows while retaining every category in both subsets. Keep the official test split untouched.
+**Git:** Documentation and project-log changes remain uncommitted. No commit or push reported.
 
 ---
 
+## 6. Current Project State
 
-## 12. Current Handoff — Next Single Task
+### Phase 0 — Repository and Package Foundation
 
-**Current phase:** Phase 1 — Dataset Engineering.
+**Status: Completed**
 
-**Completed:** Dataset loading, validation, class distribution analysis, and reproducible stratified validation splitting.
+Python package, CLI, Git setup, development tooling, and initial tests are established.
 
-**Next task:** Document the Banking77 dataset pipeline.
+### Phase 1 — Dataset Engineering
 
-### Established methodology
+**Status: Completed.**
 
-- Official Banking77 training and test CSV files.
-- Stratified 90/10 training-validation split.
-- Random seed: 42.
-- Stratification column: `category`.
-- Validation split created exclusively from official training data.
-- Official test data remains untouched.
+| Component                      | Status    |
+| ------------------------------ | --------- |
+| Dataset loader                 | Completed |
+| Dataset validation             | Completed |
+| Class distribution analysis    | Completed |
+| Stratified validation split    | Completed |
+| Tests                          | Passed    |
+| Ruff lint and formatting       | Passed    |
+| Dataset pipeline documentation | Completed |
 
-### Implementation status
+**Implemented source files:**
 
-- Training subset: 9,002 messages.
-- Validation subset: 1,001 messages.
-- All 77 categories represented in both subsets.
-- 31 tests passed.
-- Ruff lint and formatting checks passed.
+```text
+src/banking_intent/data/
+├── __init__.py
+├── loader.py
+├── validation.py
+├── distribution.py
+└── splitting.py
+```
 
-### Next task requirements
+**Implemented tests:**
 
-1. Document the responsibilities of `loader.py`, `validation.py`, `distribution.py`, and `splitting.py`.
-2. Explain how to execute the dataset pipeline.
-3. Document validation checks and expected dataset properties.
-4. Document the 90/10 stratified split and seed 42.
-5. Explain why the official test dataset must remain untouched.
-6. Verify documentation commands against the actual implementation.
+```text
+tests/
+├── test_data_loader.py
+├── test_data_validation.py
+├── test_data_distribution.py
+└── test_data_splitting.py
+```
 
-Do not begin classical ML baseline implementation until Phase 1 is complete.
+### Git state — 1 December 2026
+
+The owner reported:
+
+```text
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each.
+
+nothing to commit, working tree clean
+```
+
+Local commit:
+
+```text
+42456dd feat(data): implement Banking77 dataset pipeline
+```
+
+Remote commit:
+
+```text
+93bcb78 feat(data): implement Banking77 dataset pipeline
+```
+
+Both commit trees were verified as identical:
+
+```text
+309a7edb3490be36cc47a3455ff6ffe4254b6a37
+309a7edb3490be36cc47a3455ff6ffe4254b6a37
+```
+
+**Interpretation:** The local and remote commits contain identical file snapshots but have different commit identities. Branch reconciliation remains pending.
+
+No merge, rebase, reset, force push, or other history-changing operation is recorded as completed.
 
 ---
 
-## 13. Future Session Update Template
+## 7. Next Single Task
 
-Append one entry after each meaningful task has been implemented and verified.
+### Exploratory Data Analysis of Banking77
 
-### Session — YYYY-MM-DD
+**Status:** Pending.
 
-**Phase:**
-**Objective:**
+**Objective:** Analyze Banking77 text characteristics and intent distributions to inform subsequent baseline modeling.
 
-#### Completed
+The EDA task will cover:
 
-- [ ] List verified work only.
+1. Text length statistics and distributions.
+2. Intent frequency visualization.
+3. Class imbalance interpretation.
+4. Representative text characteristics.
+5. A reproducible EDA report saved under `reports/`.
 
-#### Files created or modified
+Use the training data for exploratory analysis. Keep the official test split out of model development and tuning.
 
-- List exact paths.
+Do not begin classical ML baseline implementation until EDA is completed and documented.
 
-#### Commands executed
+---
 
-```bash
-# Record commands actually run.
-```
+## 8. Future Work Sequence
 
-#### Verification
+The following is the high-level project sequence, not a claim that these tasks have been implemented.
 
-- Tests:
-- Ruff lint:
-- Formatting:
-- Other checks:
+1. Exploratory data analysis.
+2. Classical ML baselines.
+3. Frozen Qwen baseline.
+4. LoRA fine-tuning.
+5. Model evaluation and error analysis.
+6. Controlled comparison experiments.
+7. Reusable inference and FastAPI.
+8. Gradio interface and Docker.
+9. Hugging Face deployment.
+10. Final research and engineering documentation.
 
-#### Dataset / experiment findings
+Each phase must be approached sequentially and verified before moving forward.
 
-- Record measured results only, when applicable.
+---
 
-#### Git
+## 9. Future Log Update Rules
 
-- Commit:
-- Push status:
+For every meaningful development task:
 
-#### Issues encountered
+- Append a chronological session entry.
+- Record the actual date.
+- State the task and engineering objective.
+- Record work performed and exact files changed.
+- Record commands actually executed.
+- Record actual verification output.
+- Record relevant decisions and issues.
+- Record Git commit and push status only when confirmed.
+- Identify exactly one next task.
 
-- Record issues and their resolution.
+Use these status values:
 
-#### Decisions made
+- **In Progress:** Work has started but is not fully verified.
+- **Completed:** Implementation and required verification have succeeded.
+- **Blocked:** Work cannot proceed because an unresolved dependency or issue exists.
+- **Pending:** Work has not started.
 
-- Record approved decisions and rationale.
+Never invent results, file contents, metrics, commit hashes, or deployment status.
 
-#### Next task
+Update an existing entry when continuing the same task. Do not create duplicate entries for the same work session.
 
-- Exactly one next task.
-
-#### Current project status
-
-- State the verified phase and remaining work.
+Keep this file as the engineering history and current-state record. Keep stable agent operating rules in `AI_AGENT_INSTRUCTIONS.md`.
