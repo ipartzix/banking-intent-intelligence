@@ -91,7 +91,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "accelerate", marker = "extra == 'train'", specifier = ">=1.16.0" },
-    { name = "gradio", marker = "extra == 'demo'", specifier = ">=6.33.0" },
+    { name = "gradio", marker = "extra == 'demo'" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.4.6" },
     { name = "pandas", specifier = ">=3.1.2" },
