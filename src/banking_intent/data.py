@@ -5,6 +5,7 @@
 # =====================================================
 #
 
+import json
 from pathlib import Path
 from urllib.request import urlretrieve
 
@@ -63,7 +64,7 @@ def load_split(path: Path) -> pd.DataFrame:
     df["text"] = df["text"].str.strip()
     df["category"] = df["category"].str.strip()
 
-    empty = int((df["text"] == "").sum())
+    empty = len(df[df["text"] == ""])
     if empty:
         raise ValueError(f"{empty} empty texts in {path}")
     return df
@@ -73,3 +74,15 @@ def get_labels(train: pd.DataFrame) -> list[str]:
     labels = sorted(train["category"].unique())
     assert len(labels) == 77, f"expected 77 labels, got {len(labels)}"
     return labels
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
