@@ -1,8 +1,14 @@
+# src/banking_intent/data.py
+#
 # =====================================================
 #  imports
 # =====================================================
+#
+
 from pathlib import Path
 from urllib.request import urlretrieve
+
+import pandas as pd
 
 DEFAULT_RAW_DIR = Path("data/raw")
 BASE_URL = (
@@ -41,3 +47,24 @@ def _download(url: str, target: Path) -> None:
         tmp.replace(target)
     finally:
         tmp.unlink(missing_ok=True)
+
+
+def load_split(path: Path) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    cols = list(df.columns)
+    assert cols == ["text", "category"], f"unexpected columns: {cols}"
+    df["text"] = df["text"].str.strip()
+    return df
+
+    # assert the columns are exactly ["text", "category"]
+    # strip whitespace from the text column
+    # return the DataFrame
+
+
+def get_labels(train: pd.DataFrame) -> list[str]:
+    labels = sorted(train["category"].unique())
+    assert len(labels) == 77, f"expected 77 labels, got {len(labels)}"
+    return labels
+    # sorted unique category names
+    # assert there are exactly 77
+    # return the list
