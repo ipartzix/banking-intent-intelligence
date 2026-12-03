@@ -70,9 +70,10 @@ def load_split(path: Path) -> pd.DataFrame:
     return df
 
 
-def get_labels(train: pd.DataFrame) -> list[str]:
+def get_labels(train: pd.DataFrame, expected_count: int = 77) -> list[str]:
     labels = sorted(train["category"].unique())
-    assert len(labels) == 77, f"expected 77 labels, got {len(labels)}"
+    if len(labels) != expected_count:
+        raise ValueError(f"expected {expected_count} labels, got {len(labels)}")
     return labels
 
 
