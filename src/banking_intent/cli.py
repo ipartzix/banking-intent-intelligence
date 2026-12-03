@@ -17,7 +17,14 @@ def main(argv: list[str] | None = None) -> None:
 
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("make-testset", help="build the fixed 400-message test set")
-    # later: baseline, train, evaluate, plot, publish
+
+    baseline = sub.add_parser(
+        "baseline", help="score Gemini on the 400-message test set"
+    )
+    baseline.add_argument(
+        "--limit", type=int, default=None, help="only score N new messages"
+    )
+    # later: train, evaluate, plot, publish
 
     args = parser.parse_args(argv)
 
@@ -25,6 +32,10 @@ def main(argv: list[str] | None = None) -> None:
         from banking_intent.testset import make_testset
 
         make_testset()
+    elif args.command == "baseline":
+        from banking_intent.baseline import run_baseline
+
+        run_baseline(limit=args.limit)
     else:
         parser.print_help()
 
