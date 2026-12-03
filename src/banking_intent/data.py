@@ -16,6 +16,7 @@ BASE_URL = (
 )
 FILES = ("train.csv", "test.csv")
 EXPECTED_HEADER = "text,category"
+EXPECTED_COLUMNS = ["text", "category"]
 
 
 def ensure_data(raw_dir: Path = DEFAULT_RAW_DIR) -> dict[str, Path]:
@@ -52,19 +53,23 @@ def _download(url: str, target: Path) -> None:
 def load_split(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
     cols = list(df.columns)
-    assert cols == ["text", "category"], f"unexpected columns: {cols}"
-    df["text"] = df["text"].str.strip()
-    return df
+    if cols != EXPECTED_COLUMNS:
+        raise ValueError(f"unexpected columns: {cols}")
+    nulls = int(df[EXPECTED_COLUMNS].isna().sum().sum())
 
-    # assert the columns are exactly ["text", "category"]
-    # strip whitespace from the text column
-    # return the DataFrame
+    if nulls:
+        raise ValueError(f"{nulls} null value in {path}")
+
+    df["text"] = df["text"].str.strip()
+    df["category"] = df["category"].str.strip()
+
+    empty = int((df["text"] == "").sum())
+    if empty:
+        raise ValueError(f"{empty} empty texts in {path}")
+    return df
 
 
 def get_labels(train: pd.DataFrame) -> list[str]:
     labels = sorted(train["category"].unique())
     assert len(labels) == 77, f"expected 77 labels, got {len(labels)}"
     return labels
-    # sorted unique category names
-    # assert there are exactly 77
-    # return the list
