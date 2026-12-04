@@ -15,8 +15,8 @@ from banking_intent.data import read_jsonl
 MODEL = "gemini-3.5-flash-lite"
 TEST_PATH = Path("data/test_400.jsonl")
 LABELS_PATH = Path("data/labels.json")
-PREDS_PATH = Path("results/gpt_predictions.jsonl")
-SUMMARY_PATH = Path("results/gpt_baseline.json")
+PREDS_PATH = Path("results/gemini-3.5-flash-lite_predictions.jsonl")
+SUMMARY_PATH = Path("results/gemini-3.5-flash-lite_baseline.json")
 SLEEP_S = 1.0
 
 
