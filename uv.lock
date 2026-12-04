@@ -75,6 +75,9 @@ dependencies = [
 demo = [
     { name = "gradio" },
 ]
+tok = [
+    { name = "transformers" },
+]
 train = [
     { name = "accelerate" },
     { name = "peft" },
@@ -103,9 +106,10 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "torch", marker = "extra == 'train'", specifier = ">=2.15.0" },
     { name = "tqdm", specifier = ">=4.70.1" },
+    { name = "transformers", marker = "extra == 'tok'", specifier = ">=5.25.0" },
     { name = "transformers", marker = "extra == 'train'", specifier = ">=5.25.0" },
 ]
-provides-extras = ["train", "demo"]
+provides-extras = ["train", "demo", "tok"]
 
 [package.metadata.requires-dev]
 dev = [
