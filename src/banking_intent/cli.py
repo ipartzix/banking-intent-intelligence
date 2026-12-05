@@ -43,6 +43,15 @@ def main(argv: list[str] | None = None) -> None:
     train_p.add_argument("--seed", type=int, default=42)
     train_p.add_argument("--out", type=Path, default=Path("outputs/lora_100"))
 
+    eval_p = sub.add_parser(
+        "evaluate", help="score a LoRA adapter on the 400-message test set"
+    )
+    eval_p.add_argument("--adapter", type=Path, required=True)
+    eval_p.add_argument(
+        "--name", required=True, help="run name, e.g. 100 -> results/lora_100.json"
+    )
+    eval_p.add_argument("--batch", type=int, default=32)
+
     args = parser.parse_args(argv)
 
     if args.command == "make-testset":
@@ -66,6 +75,10 @@ def main(argv: list[str] | None = None) -> None:
             seed=args.seed,
         )
 
+    elif args.command == "evaluate":
+        from banking_intent.eval import run_eval
+
+        run_eval(adapter=args.adapter, name=args.name, batch=args.batch)
     else:
         parser.print_help()
 
