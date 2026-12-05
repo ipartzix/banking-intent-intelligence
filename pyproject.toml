@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Partha Paul", email = "parthapaul2705@gmail.com" }
 ]
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11"
 dependencies = [
     "google-genai>=3.7.0",
     "matplotlib>=3.11.2",
