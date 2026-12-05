@@ -32,6 +32,7 @@ checkpoints/
 
 # Experiment outputs
 outputs/
+*.log
 
 # IDE and operating system
 .vscode/

@@ -33,14 +33,16 @@ def main(argv: list[str] | None = None) -> None:
         default=None,
         help="only score N new messages",
     )
-    
+
     train_p = sub.add_parser("train", help="LoRA fine-tune Qwen3-0.6B on Banking77")
-    train_p.add_argument("--frac", type=float, default=1.0, help="share of training data to use")
+    train_p.add_argument(
+        "--frac", type=float, default=1.0, help="share of training data to use"
+    )
     train_p.add_argument("--epochs", type=float, default=3)
     train_p.add_argument("--lr", type=float, default=2e-4)
     train_p.add_argument("--seed", type=int, default=42)
     train_p.add_argument("--out", type=Path, default=Path("outputs/lora_100"))
-    
+
     args = parser.parse_args(argv)
 
     if args.command == "make-testset":
@@ -52,12 +54,11 @@ def main(argv: list[str] | None = None) -> None:
         from banking_intent.baseline import run_baseline
 
         run_baseline(limit=args.limit)
-    
-        
+
     elif args.command == "train":
-        from banking_intent.train import train
-    
-        train(
+        from banking_intent.train import run_train
+
+        run_train(
             frac=args.frac,
             epochs=args.epochs,
             lr=args.lr,
