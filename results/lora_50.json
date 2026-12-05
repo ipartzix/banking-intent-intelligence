@@ -1,0 +1,10 @@
+{
+  "name": "50",
+  "frac": 0.5,
+  "n_train": 4751,
+  "n": 400,
+  "accuracy": 0.8875,
+  "invalid_rate": 0.0125,
+  "avg_prompt_tokens": 26.7275,
+  "device": "cuda"
+}
