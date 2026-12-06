@@ -26,8 +26,9 @@ def load_runs(results_dir: Path) -> pd.DataFrame:
     assert len(files) == 4, f"expected 4 result files, found {len(files)}"
     rows = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     cols = ["name", "frac", "n_train", "accuracy", "invalid_rate", "avg_prompt_tokens"]
-    df = pd.DataFrame(rows)[cols]
-    return df.sort_values("n_train").reset_index(drop=True)
+    df: pd.DataFrame = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=cols)
+    return df.sort_values(by="n_train").reset_index(drop=True)
 
 
 def plot(df: pd.DataFrame, baseline: dict, out_path: Path) -> None:
