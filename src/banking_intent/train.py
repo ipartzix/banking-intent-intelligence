@@ -2,8 +2,10 @@
 
 import json
 import logging
+import math
 from pathlib import Path
 
+import numpy as np
 import torch
 from peft import LoraConfig, get_peft_model
 from sklearn.model_selection import train_test_split
@@ -19,8 +21,11 @@ from banking_intent.data import ensure_data, get_labels, load_split
 from banking_intent.encode import tokenize_example
 
 logger = logging.getLogger(__name__)
+
 BASE = "Qwen/Qwen3-0.6B"
 VAL_SIZE = 500
+BATCH_SIZE = 16
+WARMUP_RATIO = 0.03
 
 
 def run_train(
@@ -32,19 +37,26 @@ def run_train(
 ) -> None:
     paths = ensure_data()
     df = load_split(paths["train"])
-    get_labels(df)  # (validates there are 77)
+    get_labels(df)  # validates there are 77 labels
 
-    train_df, val_df = train_test_split(
-        df,
+    # Split indices (not frames) so pyright keeps df types clean
+    tr_idx, val_idx = train_test_split(
+        np.arange(len(df)),
         test_size=VAL_SIZE,
         stratify=df["category"],
         random_state=seed,
     )
+    train_df = df.iloc[tr_idx].reset_index(drop=True)
+    val_df = df.iloc[val_idx].reset_index(drop=True)
 
     if frac < 1.0:
-        train_df, _ = train_test_split(
-            train_df, train_size=frac, stratify=train_df["category"], random_state=seed
+        keep_idx, _ = train_test_split(
+            np.arange(len(train_df)),
+            train_size=frac,
+            stratify=train_df["category"],
+            random_state=seed,
         )
+        train_df = train_df.iloc[keep_idx].reset_index(drop=True)
 
     tok = AutoTokenizer.from_pretrained(BASE)
     tok.padding_side = "right"
@@ -59,6 +71,8 @@ def run_train(
         tokenize_example(tok, t, c) for t, c in zip(val_df["text"], val_df["category"])
     ]
     logger.info("train=%d val=%d", len(train_enc), len(val_enc))
+
+    # Mask sanity check: only the label + EOS tokens may be scored
     ex = train_enc[0]
     gold = train_df.iloc[0]["category"]
     scored = [t for t in ex["labels"] if t != -100]
@@ -87,15 +101,20 @@ def run_train(
     model = get_peft_model(model, lora)
     model.print_trainable_parameters()
 
+    # Explicit integer warmup so behavior doesn't depend on transformers version
+    steps_per_epoch = math.ceil(len(train_enc) / BATCH_SIZE)
+    warmup = int(WARMUP_RATIO * steps_per_epoch * epochs)
+    logger.info("steps/epoch=%d warmup_steps=%d", steps_per_epoch, warmup)
+
     args = TrainingArguments(
         output_dir=str(out),
         num_train_epochs=epochs,
         remove_unused_columns=False,
-        per_device_train_batch_size=16,
+        per_device_train_batch_size=BATCH_SIZE,
         per_device_eval_batch_size=32,
         learning_rate=lr,
         lr_scheduler_type="cosine",
-        warmup_steps=0.03,
+        warmup_steps=warmup,
         logging_steps=50,
         eval_strategy="epoch",
         save_strategy="no",
@@ -116,8 +135,9 @@ def run_train(
     trainer.train()
 
     out.mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(out)
-    tok.save_pretrained(out)
+    model.save_pretrained(str(out))
+    tok.save_pretrained(str(out))
+
     final_eval_loss = None
     for entry in reversed(trainer.state.log_history):
         if "eval_loss" in entry:
@@ -131,6 +151,8 @@ def run_train(
         "lr": lr,
         "seed": seed,
         "base_model": BASE,
+        "batch_size": BATCH_SIZE,
+        "warmup_steps": warmup,
         "final_eval_loss": final_eval_loss,
     }
     (out / "train_info.json").write_text(json.dumps(info, indent=2))
