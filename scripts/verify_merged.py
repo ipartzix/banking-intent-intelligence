@@ -32,7 +32,7 @@ def main() -> None:
         add_special_tokens=False,
     )
     with torch.no_grad():
-        out = model.generate(
+        out = model.generate(  # pyright: ignore[reportAttributeAccessIssue]
             **enc,
             max_new_tokens=24,
             do_sample=False,

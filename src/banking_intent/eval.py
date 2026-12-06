@@ -40,7 +40,7 @@ def run_eval(adapter: Path, name: str, batch: int = 32) -> None:
         prompt_tokens += int(enc["attention_mask"].sum())
 
         with torch.no_grad():
-            out = model.generate(
+            out = model.generate(  # pyright: ignore[reportAttributeAccessIssue]
                 **enc,
                 max_new_tokens=24,
                 do_sample=False,
