@@ -7,8 +7,8 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from banking_intent.data import read_jsonl, write_jsonl
+from banking_intent.labels import canonicalize
 from banking_intent.prompt import make_prompt
-
 
 def run_eval(adapter: Path, name: str, batch: int = 32) -> None:
     info = json.loads((adapter / "train_info.json").read_text())
@@ -52,7 +52,7 @@ def run_eval(adapter: Path, name: str, batch: int = 32) -> None:
         )
 
         for e, t in zip(chunk, texts):
-            pred = t.strip().lower()
+            pred = canonicalize(t, labels)
             if pred not in label_set:
                 invalid += 1
             if pred == e["label"]:
