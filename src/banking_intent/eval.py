@@ -21,9 +21,9 @@ def run_eval(adapter: Path, name: str, batch: int = 32) -> None:
     tok = AutoTokenizer.from_pretrained(adapter)
     tok.padding_side = "left"
 
-    model = AutoModelForCausalLM.from_pretrained(info["base_model"]).to(
-        device=device, dtype=dtype
-    )
+    model = AutoModelForCausalLM.from_pretrained(info["base_model"])
+    model = model.to(device=device, dtype=dtype)  # pyright: ignore[reportCallIssue]
+
     model = PeftModel.from_pretrained(model, adapter).eval()
 
     preds = []
