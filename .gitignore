@@ -42,4 +42,5 @@ outputs/
 # Test and lint caches
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/*.zip
+.mypy_cache/
+*.zip
