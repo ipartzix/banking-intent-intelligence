@@ -1,5 +1,6 @@
 # scripts/verify_merged.py
 import json
+import sys
 from pathlib import Path
 
 import torch
@@ -9,7 +10,7 @@ from banking_intent.data import read_jsonl
 from banking_intent.labels import canonicalize
 from banking_intent.prompt import make_prompt
 
-MERGED = "outputs/merged"
+MERGED = sys.argv[1] if len(sys.argv) > 1 else "outputs/merged"
 N = 50
 
 
