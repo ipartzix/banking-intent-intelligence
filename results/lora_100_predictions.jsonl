@@ -163,7 +163,7 @@
 {"id": 3040, "text": "I live in the US but want to get a card", "gold": "country_support", "pred": "country_support"}
 {"id": 3078, "text": "What are the countries you operate in.", "gold": "country_support", "pred": "country_support"}
 {"id": 1205, "text": "It is impossible to verify my identity", "gold": "unable_to_verify_identity", "pred": "unable_to_verify_identity"}
-{"id": 1785, "text": "I still haven't seen a refund on my account", "gold": "Refund_not_showing_up", "pred": "refund_not_showing_up"}
+{"id": 1785, "text": "I still haven't seen a refund on my account", "gold": "Refund_not_showing_up", "pred": "Refund_not_showing_up"}
 {"id": 648, "text": "What is going on? My top-up is still pending. I use your system all the time but now it is just showing as pending.", "gold": "pending_top_up", "pred": "pending_top_up"}
 {"id": 1863, "text": "What is the cause that the transfer shows as pending?", "gold": "pending_transfer", "pred": "pending_transfer"}
 {"id": 13, "text": "still waiting on my new card", "gold": "card_arrival", "pred": "card_arrival"}
@@ -219,7 +219,7 @@
 {"id": 2757, "text": "There is an ATM withdrawl in the app I don't recognize.", "gold": "cash_withdrawal_not_recognised", "pred": "cash_withdrawal_not_recognised"}
 {"id": 3052, "text": "Do you support the EU?", "gold": "country_support", "pred": "country_support"}
 {"id": 1534, "text": "Why won't my passcode work?", "gold": "passcode_forgotten", "pred": "passcode_forgotten"}
-{"id": 1799, "text": "I should have received a refund however it is not showing on my statement", "gold": "Refund_not_showing_up", "pred": "refund_not_showing_up"}
+{"id": 1799, "text": "I should have received a refund however it is not showing on my statement", "gold": "Refund_not_showing_up", "pred": "Refund_not_showing_up"}
 {"id": 2124, "text": "Can i change my PIN at the ATM?", "gold": "change_pin", "pred": "change_pin"}
 {"id": 1854, "text": "My transfer is still pending and I know the account numbers are correct.  Please help.", "gold": "pending_transfer", "pred": "pending_transfer"}
 {"id": 495, "text": "How do I open up an account for my child?", "gold": "age_limit", "pred": "age_limit"}
@@ -260,7 +260,7 @@
 {"id": 386, "text": "My card stopped working when I use it", "gold": "card_not_working", "pred": "card_not_working"}
 {"id": 397, "text": "Nothing goes through on my card.", "gold": "card_not_working", "pred": "card_not_working"}
 {"id": 2705, "text": "The  money I transferred does not show in the balance.", "gold": "balance_not_updated_after_bank_transfer", "pred": "balance_not_updated_after_bank_transfer"}
-{"id": 1770, "text": "I asked for a refund last week but nothing has happened yet, can you help me please?", "gold": "Refund_not_showing_up", "pred": "refund_not_showing_up"}
+{"id": 1770, "text": "I asked for a refund last week but nothing has happened yet, can you help me please?", "gold": "Refund_not_showing_up", "pred": "Refund_not_showing_up"}
 {"id": 1455, "text": "How many miles away is the ATM?", "gold": "atm_support", "pred": "card_delivery_estimate"}
 {"id": 1739, "text": "When I try and to buy something using my card it keeps getting declined.", "gold": "declined_transfer", "pred": "declined_card_payment"}
 {"id": 1688, "text": "Can I have a refund?", "gold": "request_refund", "pred": "request_refund"}

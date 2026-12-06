@@ -3,8 +3,8 @@
   "frac": 0.25,
   "n_train": 2375,
   "n": 400,
-  "accuracy": 0.84,
-  "invalid_rate": 0.0175,
+  "accuracy": 0.8475,
+  "invalid_rate": 0.01,
   "avg_prompt_tokens": 26.7275,
   "device": "cuda"
 }
