@@ -1,0 +1,78 @@
+
+LoRA-100: 35 errors out of 400 (0 invalid labels)
+  2x  declined_transfer  ->  failed_transfer
+  2x  declined_transfer  ->  transfer_not_received_by_recipient
+  1x  top_up_reverted  ->  top_up_failed
+  1x  supported_cards_and_currencies  ->  visa_or_mastercard
+  1x  wrong_exchange_rate_for_cash_withdrawal  ->  card_payment_wrong_exchange_rate
+  1x  direct_debit_payment_not_recognised  ->  cash_withdrawal_not_recognised
+  1x  card_payment_not_recognised  ->  compromised_card
+  1x  failed_transfer  ->  transfer_not_received_by_recipient
+  1x  topping_up_by_card  ->  balance_not_updated_after_cheque_or_cash_deposit
+  1x  fiat_currency_support  ->  exchange_via_app
+
+  examples: declined_transfer -> failed_transfer
+    - Why was I unable to do a transfer?
+    - I am getting continuous failure for all my transfers. I have cross checked each recipient detail again and again and everything is correct.
+
+  examples: declined_transfer -> transfer_not_received_by_recipient
+    - How do I contact customer support about a transfer?
+    - Trouble transferring transaction contact for help
+
+  examples: top_up_reverted -> top_up_failed
+    - The app wouldn't accept my top up.
+
+Gemini: 89 errors out of 400 (0 invalid labels)
+  4x  beneficiary_not_allowed  ->  declined_transfer
+  3x  direct_debit_payment_not_recognised  ->  card_payment_not_recognised
+  3x  card_delivery_estimate  ->  card_arrival
+  3x  why_verify_identity  ->  unable_to_verify_identity
+  3x  pending_transfer  ->  transfer_timing
+  3x  fiat_currency_support  ->  exchange_via_app
+  3x  transfer_not_received_by_recipient  ->  transfer_timing
+  3x  country_support  ->  order_physical_card
+  3x  balance_not_updated_after_bank_transfer  ->  transfer_timing
+  2x  top_up_reverted  ->  top_up_failed
+
+  examples: beneficiary_not_allowed -> declined_transfer
+    - Why isn't my transfer not going through? I keep getting an error message.
+    - Why wasn't I able to transfer to another account?
+
+  examples: direct_debit_payment_not_recognised -> card_payment_not_recognised
+    - someone stole my money
+    - A couple weeks ago some money was deducted from my account by some seller that I don't remember. I'm pretty sure I didn't do that, but is it possible to trace back who that is just to make sure?
+
+  examples: card_delivery_estimate -> card_arrival
+    - I'm just wondering when my card will get here.
+    - I need my card now!
+
+Wrong for BOTH models: 29
+  [32] gold=card_arrival | lora=card_delivery_estimate | text=How do I know when my card will arrive?
+  [271] gold=fiat_currency_support | lora=exchange_via_app | text=Can I exchange currencies?
+  [276] gold=fiat_currency_support | lora=country_support | text=How do I accept exchanges to EU?
+  [281] gold=card_delivery_estimate | lora=card_arrival | text=my card was not in the mail again can you advise?
+  [662] gold=pending_top_up | lora=top_up_reverted | text=So I just put my top-up into the card and it hasn't changed.
+  [824] gold=card_payment_fee_charged | lora=order_physical_card | text=So what items  actually come  with  extra  fees
+  [882] gold=supported_cards_and_currencies | lora=visa_or_mastercard | text=I have 1 other US card.  Can you take that?
+  [1006] gold=top_up_reverted | lora=top_up_failed | text=The app wouldn't accept my top up.
+  [1096] gold=card_payment_not_recognised | lora=compromised_card | text=Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?
+  [1225] gold=unable_to_verify_identity | lora=verify_my_identity | text=What do i need to verify my id?
+  [1330] gold=topping_up_by_card | lora=transfer_not_received_by_recipient | text=I followed the instructions to transfer money using my card, but then the money disappeared and I don't know what happened.
+  [1331] gold=topping_up_by_card | lora=balance_not_updated_after_cheque_or_cash_deposit | text=Where's the money that got charged to my card? It's not showing up in my account balance
+  [1486] gold=direct_debit_payment_not_recognised | lora=cash_withdrawal_not_recognised | text=someone stole my money
+  [1626] gold=pending_card_payment | lora=transaction_charged_twice | text=I was double charged, and the second charge is showing as "pending". How long will it be before I get my money back once the second charge has been refunded?
+  [1672] gold=lost_or_stolen_phone | lora=lost_or_stolen_card | text=Someone stole my cards!
+  [1734] gold=declined_transfer | lora=transfer_not_received_by_recipient | text=How do I contact customer support about a transfer?
+  [1737] gold=declined_transfer | lora=transfer_not_received_by_recipient | text=Trouble transferring transaction contact for help
+  [1739] gold=declined_transfer | lora=declined_card_payment | text=When I try and to buy something using my card it keeps getting declined.
+  [1842] gold=pending_transfer | lora=transfer_not_received_by_recipient | text=Why is my transfer not done yet?
+  [2092] gold=reverted_card_payment? | lora=declined_card_payment | text=My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?
+  [2172] gold=beneficiary_not_allowed | lora=fiat_currency_support | text=What's the deal with no cryptocurrency on your app?
+  [2215] gold=transfer_fee_charged | lora=card_payment_wrong_exchange_rate | text=Why did I get charged for something I bought online? Even though it was international, I thought it would be covered.
+  [2287] gold=failed_transfer | lora=transfer_not_received_by_recipient | text=Can you help me figure out what's happening? I'm trying to transfer money to a friend but it keeps getting returned. I'm not sure what i'm doing wrong.
+  [2500] gold=order_physical_card | lora=card_payment_fee_charged | text=How much does it cost in fees to use your card?
+  [2580] gold=wrong_exchange_rate_for_cash_withdrawal | lora=card_payment_wrong_exchange_rate | text=I took out a foreign currency and the exchange rate is wrong.
+  [2690] gold=balance_not_updated_after_bank_transfer | lora=transfer_not_received_by_recipient | text=I transferred some money but I think it has gotten lost somewhere.
+  [2708] gold=balance_not_updated_after_bank_transfer | lora=transfer_timing | text=How long until my transfer will be available to me
+  [2746] gold=cash_withdrawal_not_recognised | lora=card_payment_not_recognised | text=How do I cancel my card? There are charges on my account that I didn't make.
+  [3024] gold=verify_my_identity | lora=why_verify_identity | text=do the details of my profile have to match my documents
