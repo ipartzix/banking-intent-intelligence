@@ -11,6 +11,7 @@ import pandas as pd
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
+
 def load_baseline(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     return {
@@ -18,7 +19,8 @@ def load_baseline(path: Path) -> dict:
         "accuracy": data["accuracy"],
         "tokens_per_query": data["input_tokens"] / data["n"],
     }
-    
+
+
 def load_runs(results_dir: Path) -> pd.DataFrame:
     files = sorted(results_dir.glob("lora_*.json"))
     assert len(files) == 4, f"expected 4 result files, found {len(files)}"
@@ -33,11 +35,13 @@ def plot(df: pd.DataFrame, baseline: dict, out_path: Path) -> None:
     acc = df["accuracy"] * 100
     ax.plot(df["n_train"], acc, marker="o", label="Qwen3-0.6B + LoRA")
     for x, y in zip(df["n_train"], acc):
-        ax.annotate(f"{y:.1f}%", (x, y), textcoords="offset points",
-                    xytext=(0, 8), ha="center")
+        ax.annotate(
+            f"{y:.1f}%", (x, y), textcoords="offset points", xytext=(0, 8), ha="center"
+        )
     base = baseline["accuracy"] * 100
-    ax.axhline(base, color="red", linestyle="--",
-               label=f"{baseline['model']} ({base:.2f}%)")
+    ax.axhline(
+        base, color="red", linestyle="--", label=f"{baseline['model']} ({base:.2f}%)"
+    )
     ax.set_xscale("log")
     ax.set_xticks(df["n_train"])
     ax.set_xticklabels(df["n_train"])
@@ -50,7 +54,7 @@ def plot(df: pd.DataFrame, baseline: dict, out_path: Path) -> None:
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
 
-    
+
 def main() -> None:
     baseline = load_baseline(RESULTS / "gemini-3.5-flash-lite_baseline.json")
     df = load_runs(RESULTS)
@@ -59,12 +63,20 @@ def main() -> None:
 
     print(df.to_string(index=False))
     print(f"\nBaseline: {baseline['model']} {baseline['accuracy']:.2%}")
+
     wins = df[df["accuracy"] >= baseline["accuracy"]]
     if wins.empty:
         print("No run matches the baseline")
     else:
-        print(f"Smallest run that matches or beats it: {int(wins.iloc[0]['n_train'])} examples")
-    print(f"Input tokens/query: baseline {baseline['tokens_per_query']:.0f} "
-          f"vs LoRA {df.iloc[-1]['avg_prompt_tokens']:.0f}")
+        n_min = int(wins.iloc[0]["n_train"])
+        print(f"Smallest run that matches or beats it: {n_min} examples")
+
+    lora_tokens = df.iloc[-1]["avg_prompt_tokens"]
+    print(
+        f"Input tokens/query: baseline {baseline['tokens_per_query']:.0f} "
+        f"vs LoRA {lora_tokens:.0f}"
+    )
+
+
 if __name__ == "__main__":
     main()
