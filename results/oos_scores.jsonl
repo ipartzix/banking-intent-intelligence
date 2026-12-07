@@ -1,0 +1,100 @@
+{"text": "I love you", "pred": "card_acceptance", "prob": 0.6861899495124817, "margin": 0.4655166566371918, "raw_logp": -1.0893523693084717}
+{"text": "i miss you", "pred": "lost_or_stolen_phone", "prob": 0.636552095413208, "margin": 0.35168349742889404, "raw_logp": -2.4002466201782227}
+{"text": "give me money", "pred": "fiat_currency_support", "prob": 0.40638622641563416, "margin": 0.22435453534126282, "raw_logp": -1.3505921363830566}
+{"text": "AI is bad", "pred": "why_verify_identity", "prob": 0.39589130878448486, "margin": 0.259845495223999, "raw_logp": -2.6988420486450195}
+{"text": "tell me a joke", "pred": "get_disposable_virtual_card", "prob": 0.8582761883735657, "margin": 0.8048465847969055, "raw_logp": -3.8000288009643555}
+{"text": "what is the weather today", "pred": "card_delivery_estimate", "prob": 0.728033185005188, "margin": 0.5777122378349304, "raw_logp": -0.5582072734832764}
+{"text": "who won the cricket match", "pred": "top_up_by_card_charge", "prob": 0.2025768756866455, "margin": 0.03517960011959076, "raw_logp": -5.565789699554443}
+{"text": "how do I cook rice", "pred": "card_acceptance", "prob": 0.25607308745384216, "margin": 0.0625106543302536, "raw_logp": -7.796899318695068}
+{"text": "asdfgh qwerty", "pred": "country_support", "prob": 0.62172931432724, "margin": 0.4571792483329773, "raw_logp": -0.9299466013908386}
+{"text": "hello", "pred": "direct_debit_payment_not_recognised", "prob": 0.6344960927963257, "margin": 0.5211986303329468, "raw_logp": -1.6111408472061157}
+{"text": "what is your name", "pred": "why_verify_identity", "prob": 0.9642037153244019, "margin": 0.9442320466041565, "raw_logp": -0.056995879858732224}
+{"text": "recommend a good movie", "pred": "top_up_by_card_charge", "prob": 0.6135438680648804, "margin": 0.3943498730659485, "raw_logp": -0.9379589557647705}
+{"text": "How are you doing today?", "pred": "card_delivery_estimate", "prob": 0.7995818853378296, "margin": 0.6730154156684875, "raw_logp": -0.43757879734039307}
+{"text": "Good morning", "pred": "card_delivery_estimate", "prob": 0.9030035734176636, "margin": 0.8781707286834717, "raw_logp": -2.317354917526245}
+{"text": "Good night", "pred": "card_payment_not_recognised", "prob": 0.6058161854743958, "margin": 0.32853028178215027, "raw_logp": -3.8079371452331543}
+{"text": "Can you sing a song?", "pred": "age_limit", "prob": 0.40455931425094604, "margin": 0.19770802557468414, "raw_logp": -10.176569938659668}
+{"text": "Write a birthday message for my friend", "pred": "card_delivery_estimate", "prob": 0.9483515024185181, "margin": 0.9168911576271057, "raw_logp": -1.5267548561096191}
+{"text": "What should I wear to a wedding?", "pred": "get_disposable_virtual_card", "prob": 0.48323023319244385, "margin": 0.22393333911895752, "raw_logp": -4.871782302856445}
+{"text": "Tell me a fun fact about space", "pred": "why_verify_identity", "prob": 0.7438415884971619, "margin": 0.6146574020385742, "raw_logp": -3.875333309173584}
+{"text": "Who is the president of the United States?", "pred": "country_support", "prob": 0.975188672542572, "margin": 0.9659773707389832, "raw_logp": -0.11003997176885605}
+{"text": "What is the capital of Japan?", "pred": "country_support", "prob": 0.9964474439620972, "margin": 0.9950247406959534, "raw_logp": -0.08727683871984482}
+{"text": "Explain how rainbows form", "pred": "get_physical_card", "prob": 0.380731999874115, "margin": 0.03190368413925171, "raw_logp": -6.507806301116943}
+{"text": "How do airplanes fly?", "pred": "get_physical_card", "prob": 0.6251816749572754, "margin": 0.5307057499885559, "raw_logp": -5.3398237228393555}
+{"text": "Why is the ocean salty?", "pred": "why_verify_identity", "prob": 0.4215894341468811, "margin": 0.29930874705314636, "raw_logp": -8.127817153930664}
+{"text": "What is the meaning of life?", "pred": "why_verify_identity", "prob": 0.9963213205337524, "margin": 0.9949522018432617, "raw_logp": -1.541353464126587}
+{"text": "Can you help me learn Spanish?", "pred": "getting_spare_card", "prob": 0.44093626737594604, "margin": 0.25869637727737427, "raw_logp": -7.129362106323242}
+{"text": "Translate hello into French", "pred": "exchange_via_app", "prob": 0.5203508138656616, "margin": 0.40268006920814514, "raw_logp": -3.765899658203125}
+{"text": "Write a short poem about mountains", "pred": "top_up_by_card_charge", "prob": 0.8908400535583496, "margin": 0.8440939784049988, "raw_logp": -7.058617115020752}
+{"text": "Create a funny story about a cat", "pred": "getting_spare_card", "prob": 0.7015420794487, "margin": 0.6075225472450256, "raw_logp": -6.852382183074951}
+{"text": "Suggest a name for my pet dog", "pred": "get_physical_card", "prob": 0.5778242945671082, "margin": 0.1788686215877533, "raw_logp": -1.4249972105026245}
+{"text": "What are some good books to read?", "pred": "top_up_by_cash_or_cheque", "prob": 0.24996495246887207, "margin": 0.0443592369556427, "raw_logp": -3.699066400527954}
+{"text": "Recommend a science-fiction series", "pred": "get_disposable_virtual_card", "prob": 0.6141735911369324, "margin": 0.3414756655693054, "raw_logp": -4.0776848793029785}
+{"text": "Which football team is the best?", "pred": "top_up_by_card_charge", "prob": 0.47402873635292053, "margin": 0.3353039622306824, "raw_logp": -4.097634792327881}
+{"text": "When is the next full moon?", "pred": "transfer_timing", "prob": 0.3607432246208191, "margin": 0.09156039357185364, "raw_logp": -6.872350692749023}
+{"text": "How many planets are in the solar system?", "pred": "order_physical_card", "prob": 0.39970603585243225, "margin": 0.2310984581708908, "raw_logp": -8.979740142822266}
+{"text": "What causes earthquakes?", "pred": "direct_debit_payment_not_recognised", "prob": 0.6744527220726013, "margin": 0.4796043038368225, "raw_logp": -5.8647918701171875}
+{"text": "Why do leaves change color?", "pred": "card_swallowed", "prob": 0.9736043214797974, "margin": 0.9611098170280457, "raw_logp": -1.9155023097991943}
+{"text": "How do bees make honey?", "pred": "get_disposable_virtual_card", "prob": 0.6954506635665894, "margin": 0.553333580493927, "raw_logp": -7.600192070007324}
+{"text": "Can fish sleep?", "pred": "card_acceptance", "prob": 0.39080750942230225, "margin": 0.15909495949745178, "raw_logp": -8.239336967468262}
+{"text": "Are dinosaurs still alive?", "pred": "verify_source_of_funds", "prob": 0.5797616839408875, "margin": 0.30444344878196716, "raw_logp": -2.892784595489502}
+{"text": "What is the tallest mountain in the world?", "pred": "top_up_by_card_charge", "prob": 0.5425793528556824, "margin": 0.4176235496997833, "raw_logp": -5.265928268432617}
+{"text": "How deep is the Mariana Trench?", "pred": "verify_source_of_funds", "prob": 0.8957470059394836, "margin": 0.8730641007423401, "raw_logp": -4.591256141662598}
+{"text": "Give me ideas for a weekend trip", "pred": "get_disposable_virtual_card", "prob": 0.5912942886352539, "margin": 0.36419621109962463, "raw_logp": -2.3127126693725586}
+{"text": "What can I do when I feel bored?", "pred": "card_acceptance", "prob": 0.43023717403411865, "margin": 0.22449344396591187, "raw_logp": -6.693927764892578}
+{"text": "Suggest indoor games for children", "pred": "age_limit", "prob": 0.9526877403259277, "margin": 0.918103814125061, "raw_logp": -1.11709725856781}
+{"text": "How do I grow tomatoes at home?", "pred": "transfer_into_account", "prob": 0.4117026627063751, "margin": 0.2034941464662552, "raw_logp": -7.225744247436523}
+{"text": "What is an easy dinner recipe?", "pred": "get_disposable_virtual_card", "prob": 0.5174151659011841, "margin": 0.27005892992019653, "raw_logp": -3.616938591003418}
+{"text": "How long should I boil an egg?", "pred": "age_limit", "prob": 0.4554979205131531, "margin": 0.21251241862773895, "raw_logp": -8.014472961425781}
+{"text": "How do I make chocolate cake?", "pred": "order_physical_card", "prob": 0.5056055784225464, "margin": 0.31916287541389465, "raw_logp": -4.38905143737793}
+{"text": "What ingredients are needed for pancakes?", "pred": "activate_my_card", "prob": 0.3500422239303589, "margin": 0.06946364045143127, "raw_logp": -5.637269020080566}
+{"text": "Can you suggest a healthy breakfast?", "pred": "get_disposable_virtual_card", "prob": 0.5747167468070984, "margin": 0.28171390295028687, "raw_logp": -2.3191261291503906}
+{"text": "How do I remove a coffee stain?", "pred": "card_swallowed", "prob": 0.515916645526886, "margin": 0.27243438363075256, "raw_logp": -5.308704376220703}
+{"text": "How should I organize my bedroom?", "pred": "card_acceptance", "prob": 0.806229293346405, "margin": 0.668567419052124, "raw_logp": -1.956510305404663}
+{"text": "What is the best way to clean a window?", "pred": "card_acceptance", "prob": 0.6607245206832886, "margin": 0.5577530860900879, "raw_logp": -7.944296360015869}
+{"text": "Why is my houseplant turning yellow?", "pred": "transfer_not_received_by_recipient", "prob": 0.5449760556221008, "margin": 0.29781413078308105, "raw_logp": -7.303949356079102}
+{"text": "How often should I water a cactus?", "pred": "card_acceptance", "prob": 0.753851056098938, "margin": 0.6436856985092163, "raw_logp": -4.3827128410339355}
+{"text": "What is the difference between a crocodile and an alligator?", "pred": "card_acceptance", "prob": 0.5317807793617249, "margin": 0.24314281344413757, "raw_logp": -3.9788475036621094}
+{"text": "Tell me about penguins", "pred": "get_physical_card", "prob": 0.7670906186103821, "margin": 0.651566743850708, "raw_logp": -3.068281888961792}
+{"text": "Why do cats purr?", "pred": "getting_spare_card", "prob": 0.5869556665420532, "margin": 0.2810286581516266, "raw_logp": -5.9454569816589355}
+{"text": "Can dogs see colors?", "pred": "card_acceptance", "prob": 0.804011881351471, "margin": 0.6398226022720337, "raw_logp": -3.6533284187316895}
+{"text": "What is the fastest land animal?", "pred": "card_delivery_estimate", "prob": 0.6279157400131226, "margin": 0.4541360139846802, "raw_logp": -7.717530250549316}
+{"text": "How do I teach my dog to sit?", "pred": "get_physical_card", "prob": 0.5636520981788635, "margin": 0.41858983039855957, "raw_logp": -13.33016300201416}
+{"text": "Suggest a name for a new business", "pred": "edit_personal_details", "prob": 0.5575733184814453, "margin": 0.428957998752594, "raw_logp": -2.0826621055603027}
+{"text": "Write a slogan for a coffee shop", "pred": "get_disposable_virtual_card", "prob": 0.8071611523628235, "margin": 0.692915678024292, "raw_logp": -2.196237087249756}
+{"text": "Help me plan a birthday party", "pred": "getting_spare_card", "prob": 0.3675135374069214, "margin": 0.07944673299789429, "raw_logp": -2.5612566471099854}
+{"text": "What gift should I buy for my mother?", "pred": "receiving_money", "prob": 0.7371283173561096, "margin": 0.509813666343689, "raw_logp": -0.6357084512710571}
+{"text": "Give me conversation starters", "pred": "why_verify_identity", "prob": 0.8084287643432617, "margin": 0.7301813364028931, "raw_logp": -0.6357011198997498}
+{"text": "Write a polite invitation to dinner", "pred": "cancel_transfer", "prob": 0.42085111141204834, "margin": 0.24821233749389648, "raw_logp": -3.5984256267547607}
+{"text": "Can you make this sentence sound more friendly?", "pred": "card_acceptance", "prob": 0.9637045860290527, "margin": 0.9515711665153503, "raw_logp": -3.2873647212982178}
+{"text": "Explain photosynthesis in simple words", "pred": "get_physical_card", "prob": 0.9036633372306824, "margin": 0.8657835125923157, "raw_logp": -2.9283406734466553}
+{"text": "What is the boiling point of water?", "pred": "top_up_reverted", "prob": 0.37680864334106445, "margin": 0.05893772840499878, "raw_logp": -7.657604694366455}
+{"text": "Why does ice float?", "pred": "card_swallowed", "prob": 0.2665565609931946, "margin": 0.07855880260467529, "raw_logp": -7.905564308166504}
+{"text": "How does a solar eclipse happen?", "pred": "get_physical_card", "prob": 0.644999086856842, "margin": 0.44546663761138916, "raw_logp": -4.0370025634765625}
+{"text": "What is artificial intelligence?", "pred": "get_disposable_virtual_card", "prob": 0.4658186137676239, "margin": 0.009907394647598267, "raw_logp": -2.3362395763397217}
+{"text": "Explain quantum physics like I am ten", "pred": "why_verify_identity", "prob": 0.5240980982780457, "margin": 0.1916632354259491, "raw_logp": -3.9544897079467773}
+{"text": "Who invented the telephone?", "pred": "country_support", "prob": 0.53167325258255, "margin": 0.2988016605377197, "raw_logp": -5.360774517059326}
+{"text": "When was the first computer made?", "pred": "country_support", "prob": 0.5556673407554626, "margin": 0.35269081592559814, "raw_logp": -5.05117130279541}
+{"text": "What languages are spoken in Brazil?", "pred": "country_support", "prob": 0.8247514367103577, "margin": 0.7175395488739014, "raw_logp": -0.8726640343666077}
+{"text": "How do I pronounce the word entrepreneur?", "pred": "country_support", "prob": 0.7992228865623474, "margin": 0.704277753829956, "raw_logp": -0.6966120600700378}
+{"text": "Give me five random trivia questions", "pred": "get_disposable_virtual_card", "prob": 0.7357468605041504, "margin": 0.5535075068473816, "raw_logp": -5.608183860778809}
+{"text": "Let's play a word game", "pred": "card_swallowed", "prob": 0.611358642578125, "margin": 0.3583807051181793, "raw_logp": -1.6414679288864136}
+{"text": "Choose a random number between one and one hundred", "pred": "get_disposable_virtual_card", "prob": 0.6411160826683044, "margin": 0.48352551460266113, "raw_logp": -2.9392130374908447}
+{"text": "Rock paper scissors", "pred": "card_payment_not_recognised", "prob": 0.4199896454811096, "margin": 0.02589091658592224, "raw_logp": -5.117968559265137}
+{"text": "Tell me a riddle", "pred": "card_payment_not_recognised", "prob": 0.261322021484375, "margin": 0.07485741376876831, "raw_logp": -7.03499698638916}
+{"text": "What is two plus two?", "pred": "card_payment_wrong_exchange_rate", "prob": 0.27922067046165466, "margin": 0.14189565181732178, "raw_logp": -4.951169967651367}
+{"text": "Convert ten kilometers to miles", "pred": "exchange_via_app", "prob": 0.33739280700683594, "margin": 0.10104824602603912, "raw_logp": -4.711541175842285}
+{"text": "What time is it in Tokyo?", "pred": "card_delivery_estimate", "prob": 0.5188668370246887, "margin": 0.32347553968429565, "raw_logp": -5.523221969604492}
+{"text": "What is the weather like in London?", "pred": "card_acceptance", "prob": 0.6635231375694275, "margin": 0.4580276608467102, "raw_logp": -1.6859774589538574}
+{"text": "Will it snow tomorrow?", "pred": "card_acceptance", "prob": 0.5147390365600586, "margin": 0.30023884773254395, "raw_logp": -7.10230016708374}
+{"text": "Who won yesterday's cricket match?", "pred": "card_payment_not_recognised", "prob": 0.45938795804977417, "margin": 0.2953481674194336, "raw_logp": -5.22071647644043}
+{"text": "What are the latest movie releases?", "pred": "get_disposable_virtual_card", "prob": 0.49046802520751953, "margin": 0.22982925176620483, "raw_logp": -1.7495464086532593}
+{"text": "Recommend a comedy movie", "pred": "get_disposable_virtual_card", "prob": 0.38979390263557434, "margin": 0.13655048608779907, "raw_logp": -3.372851848602295}
+{"text": "Which song should I listen to?", "pred": "get_disposable_virtual_card", "prob": 0.6247146725654602, "margin": 0.4242534339427948, "raw_logp": -1.5700125694274902}
+{"text": "Make a playlist for a road trip", "pred": "automatic_top_up", "prob": 0.2976363003253937, "margin": 0.12958207726478577, "raw_logp": -4.682504653930664}
+{"text": "What is the most popular sport in the world?", "pred": "top_up_by_card_charge", "prob": 0.5123015642166138, "margin": 0.06892627477645874, "raw_logp": -2.5919301509857178}
+{"text": "How do I start jogging?", "pred": "get_physical_card", "prob": 0.9483928680419922, "margin": 0.929901659488678, "raw_logp": -1.215346336364746}
+{"text": "Suggest a simple yoga routine", "pred": "get_physical_card", "prob": 0.6858879327774048, "margin": 0.5579075813293457, "raw_logp": -3.4096176624298096}
+{"text": "Give me tips for better sleep", "pred": "getting_spare_card", "prob": 0.935763955116272, "margin": 0.8884845972061157, "raw_logp": -5.551483631134033}
+{"text": "Why is the sky blue?", "pred": "card_acceptance", "prob": 0.32399627566337585, "margin": 0.08763909339904785, "raw_logp": -2.63789963722229}
+{"text": "What is the difference between weather and climate?", "pred": "card_acceptance", "prob": 0.6788142323493958, "margin": 0.6061478853225708, "raw_logp": -1.5137909650802612}
