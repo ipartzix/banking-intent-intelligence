@@ -52,3 +52,15 @@ class ConstrainedClassifier:
         probs = torch.softmax(s, dim=0)
         k = int(probs.argmax())
         return self.labels[k], float(probs[k])
+
+    def predict_full(self, text):
+        s = self.scores(text)
+        probs = torch.softmax(s, dim=0)
+        top2 = torch.topk(probs, 2)
+        k = int(top2.indices[0])
+        return {
+            "pred": self.labels[k],
+            "prob": float(top2.values[0]),
+            "margin": float(top2.values[0] - top2.values[1]),
+            "raw_logp": float(s[k]),     # absolute score, not normalized over labels
+        }
