@@ -4,6 +4,7 @@ import json
 import logging
 import math
 from pathlib import Path
+import pandas as pd
 
 import numpy as np
 import torch
@@ -17,7 +18,7 @@ from transformers import (
     TrainingArguments,
 )
 
-from banking_intent.data import ensure_data, get_labels, load_split
+from banking_intent.data import OOS_LABEL, ensure_data, get_labels, load_oos_lines, load_split
 from banking_intent.encode import tokenize_example
 
 logger = logging.getLogger(__name__)
@@ -34,10 +35,19 @@ def run_train(
     lr: float = 2e-4,
     out: Path = Path("outputs/lora_100"),
     seed: int = 42,
+    oos_path: Path | None = None,
 ) -> None:
+    
     paths = ensure_data()
     df = load_split(paths["train"])
     get_labels(df)  # validates there are 77 labels
+
+    if oos_path is not None:
+        oos_df = pd.DataFrame(
+            {"text": load_oos_lines(oos_path), "category": OOS_LABEL}
+        )
+        df = pd.concat([df, oos_df], ignore_index=True)
+        logger.info("added %d out_of_scope rows", len(oos_df))
 
     # Split indices (not frames) so pyright keeps df types clean
     tr_idx, val_idx = train_test_split(

@@ -42,7 +42,10 @@ def main(argv: list[str] | None = None) -> None:
     train_p.add_argument("--lr", type=float, default=2e-4)
     train_p.add_argument("--seed", type=int, default=42)
     train_p.add_argument("--out", type=Path, default=Path("outputs/lora_100"))
-
+    train_p.add_argument(
+        "--oos", type=Path, default=None, help="file of out-of-scope lines (adds label 78)"
+    )
+    
     eval_p = sub.add_parser(
         "evaluate", help="score a LoRA adapter on the 400-message test set"
     )
@@ -73,6 +76,7 @@ def main(argv: list[str] | None = None) -> None:
             lr=args.lr,
             out=args.out,
             seed=args.seed,
+            oos_path=args.oos,
         )
 
     elif args.command == "evaluate":
