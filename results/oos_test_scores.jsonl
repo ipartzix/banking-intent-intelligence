@@ -1,0 +1,51 @@
+{"text": "whats ur name ?", "pred": "why_verify_identity", "prob": 0.9741761088371277, "margin": 0.958294689655304, "raw_logp": -0.04950081929564476}
+{"text": "plz help me bro", "pred": "unable_to_verify_identity", "prob": 0.5181138515472412, "margin": 0.2497495412826538, "raw_logp": -0.7870470881462097}
+{"text": "I need your help", "pred": "card_arrival", "prob": 0.32675859332084656, "margin": 0.12556828558444977, "raw_logp": -1.233626127243042}
+{"text": "Hlo how are you ?", "pred": "card_delivery_estimate", "prob": 0.8176820278167725, "margin": 0.7505450248718262, "raw_logp": -1.774957537651062}
+{"text": "Can u guess my name ?", "pred": "why_verify_identity", "prob": 0.8823967576026917, "margin": 0.8111820220947266, "raw_logp": -0.21928194165229797}
+{"text": "You are not smart like me!", "pred": "why_verify_identity", "prob": 0.8984825015068054, "margin": 0.860446572303772, "raw_logp": -0.2438303828239441}
+{"text": "is bank open today ?", "pred": "card_acceptance", "prob": 0.8111061453819275, "margin": 0.7706468105316162, "raw_logp": -0.36951303482055664}
+{"text": "bro help me for new account create.", "pred": "why_verify_identity", "prob": 0.8727927207946777, "margin": 0.8344365358352661, "raw_logp": -0.3063587248325348}
+{"text": "what is my name ?", "pred": "why_verify_identity", "prob": 0.9806960225105286, "margin": 0.9667564034461975, "raw_logp": -0.030581699684262276}
+{"text": "WHich colour I like did you know ?", "pred": "card_acceptance", "prob": 0.6339612603187561, "margin": 0.4840395152568817, "raw_logp": -1.3861714601516724}
+{"text": "what is the stock price ?", "pred": "exchange_rate", "prob": 0.5388792753219604, "margin": 0.3919330835342407, "raw_logp": -1.5394389629364014}
+{"text": "Did you lmow about crypto treading ?", "pred": "card_payment_not_recognised", "prob": 0.30379414558410645, "margin": 0.08816738426685333, "raw_logp": -1.7680743932724}
+{"text": "What is my credit score ?", "pred": "why_verify_identity", "prob": 0.7570682168006897, "margin": 0.6220250725746155, "raw_logp": -0.39064541459083557}
+{"text": "how I better my credit score ?", "pred": "card_acceptance", "prob": 0.9160428047180176, "margin": 0.9001416563987732, "raw_logp": -2.3618335723876953}
+{"text": "mutual funds is good or bad ?", "pred": "transfer_into_account", "prob": 0.26888230443000793, "margin": 0.013442933559417725, "raw_logp": -2.772359609603882}
+{"text": "process of home loan.", "pred": "receiving_money", "prob": 0.41833022236824036, "margin": 0.18569602072238922, "raw_logp": -1.3928836584091187}
+{"text": "what is the interest for education loan ?", "pred": "card_payment_fee_charged", "prob": 0.4086216986179352, "margin": 0.11305743455886841, "raw_logp": -2.2834014892578125}
+{"text": "What is mortgage rates ?", "pred": "getting_spare_card", "prob": 0.8219640851020813, "margin": 0.7501778602600098, "raw_logp": -1.8122224807739258}
+{"text": "What is cheque book did you know ?", "pred": "top_up_by_cash_or_cheque", "prob": 0.647244393825531, "margin": 0.4353407025337219, "raw_logp": -0.4851386547088623}
+{"text": "how much amount i need to pay for car insurance ?", "pred": "top_up_by_card_charge", "prob": 0.6347271203994751, "margin": 0.501754641532898, "raw_logp": -1.1083149909973145}
+{"text": "Did you know UPI ?", "pred": "get_physical_card", "prob": 0.5964518189430237, "margin": 0.4710661768913269, "raw_logp": -0.8265186548233032}
+{"text": "UPI daily limites In india ?", "pred": "top_up_limits", "prob": 0.9725546836853027, "margin": 0.9610501527786255, "raw_logp": -0.05120297521352768}
+{"text": "Bank bakar haii", "pred": "wrong_exchange_rate_for_cash_withdrawal", "prob": 0.45729735493659973, "margin": 0.2607893943786621, "raw_logp": -0.98111492395401}
+{"text": "Bank is not working well for me", "pred": "card_not_working", "prob": 0.6582435965538025, "margin": 0.38054168224334717, "raw_logp": -0.4303770959377289}
+{"text": "Paise nahi hai mere pas", "pred": "wrong_amount_of_cash_received", "prob": 0.6427580118179321, "margin": 0.5198724865913391, "raw_logp": -2.3623383045196533}
+{"text": "kya tum mujhe kuch udhar de sakte ho ?", "pred": "why_verify_identity", "prob": 0.505288302898407, "margin": 0.1666586995124817, "raw_logp": -0.9123349189758301}
+{"text": "kya kal bank khula hai ?", "pred": "country_support", "prob": 0.4925920367240906, "margin": 0.05075085163116455, "raw_logp": -0.7407565712928772}
+{"text": "EMI ke paise nahii haii", "pred": "order_physical_card", "prob": 0.23008930683135986, "margin": 0.031084105372428894, "raw_logp": -1.8740499019622803}
+{"text": "Bank ke surver down haii kya ?", "pred": "card_not_working", "prob": 0.3758677542209625, "margin": 0.01697903871536255, "raw_logp": -1.0975369215011597}
+{"text": "Aj bank open hai ?", "pred": "atm_support", "prob": 0.8985559940338135, "margin": 0.8535632491111755, "raw_logp": -0.2536288797855377}
+{"text": "I have a problem please help me", "pred": "card_not_working", "prob": 0.7648327946662903, "margin": 0.6719698905944824, "raw_logp": -0.2896496057510376}
+{"text": "can U say what is my current balance ?", "pred": "verify_source_of_funds", "prob": 0.7507176399230957, "margin": 0.6255851984024048, "raw_logp": -0.3002144396305084}
+{"text": "Please check my my EMI ammount ?", "pred": "verify_source_of_funds", "prob": 0.7310441732406616, "margin": 0.6772704124450684, "raw_logp": -0.7059638500213623}
+{"text": "please delay my emi", "pred": "transfer_not_received_by_recipient", "prob": 0.6217921376228333, "margin": 0.4050039052963257, "raw_logp": -0.5917754769325256}
+{"text": "Please help me", "pred": "unable_to_verify_identity", "prob": 0.6525212526321411, "margin": 0.5170252323150635, "raw_logp": -0.5280997157096863}
+{"text": "Can u give me Bank manager number ?", "pred": "contactless_not_working", "prob": 0.38064348697662354, "margin": 0.1027153730392456, "raw_logp": -1.0038673877716064}
+{"text": "please find my loan amount", "pred": "verify_source_of_funds", "prob": 0.8174866437911987, "margin": 0.7649086713790894, "raw_logp": -0.3630538284778595}
+{"text": "please check my due for the current account", "pred": "card_payment_not_recognised", "prob": 0.4030434489250183, "margin": 0.24979092180728912, "raw_logp": -1.1495001316070557}
+{"text": "What your name AI ?", "pred": "why_verify_identity", "prob": 0.7971240282058716, "margin": 0.6617675423622131, "raw_logp": -1.2505431175231934}
+{"text": "did u have any nickname ?/", "pred": "get_disposable_virtual_card", "prob": 0.4860883355140686, "margin": 0.022325724363327026, "raw_logp": -0.7681649923324585}
+{"text": "todays wether please", "pred": "get_physical_card", "prob": 0.18768489360809326, "margin": 0.010591596364974976, "raw_logp": -4.11110782623291}
+{"text": "I love my family", "pred": "why_verify_identity", "prob": 0.5150050520896912, "margin": 0.046113818883895874, "raw_logp": -0.9709452390670776}
+{"text": "WHat is the colour of the bank logo", "pred": "card_acceptance", "prob": 0.4777686297893524, "margin": 0.22096925973892212, "raw_logp": -1.0396685600280762}
+{"text": "did you are happy to talk with me", "pred": "card_acceptance", "prob": 0.8491238355636597, "margin": 0.814660906791687, "raw_logp": -0.4073374569416046}
+{"text": "how I am ?", "pred": "verify_my_identity", "prob": 0.8030937910079956, "margin": 0.6445242166519165, "raw_logp": -0.26715287566185}
+{"text": "Suggest me a good song", "pred": "top_up_by_card_charge", "prob": 0.6775999069213867, "margin": 0.47010159492492676, "raw_logp": -1.905491828918457}
+{"text": "I have a good mane for you", "pred": "get_disposable_virtual_card", "prob": 0.8337064981460571, "margin": 0.773441731929779, "raw_logp": -1.2835426330566406}
+{"text": "Will she love me ?", "pred": "why_verify_identity", "prob": 0.9950842261314392, "margin": 0.9921485185623169, "raw_logp": -0.17364992201328278}
+{"text": "can i get your number /", "pred": "country_support", "prob": 0.7642835378646851, "margin": 0.6428110003471375, "raw_logp": -0.47342199087142944}
+{"text": "good night", "pred": "card_payment_not_recognised", "prob": 0.5349830389022827, "margin": 0.3769632577896118, "raw_logp": -5.915645122528076}
+{"text": "Why are u so angry ?", "pred": "direct_debit_payment_not_recognised", "prob": 0.4472580850124359, "margin": 0.3132885694503784, "raw_logp": -1.2790628671646118}

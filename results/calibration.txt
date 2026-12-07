@@ -1,0 +1,16 @@
+Calibration of the reject rule (raw_logp of the best label), 2026-12-07
+Threshold chosen on 500 validation rows (same split as training, seed 42).
+
+validation accuracy: 92.80%
+chosen tau (5th percentile of validation raw_logp) = -0.450
+
+reject lowest X% of validation   tau    val_cov  test_cov  test_acc_answered  oos_dev_rej  oos_test_rej
+                           0%     -1.47   100.0%     99.8%             92.2%       84.0%        23.5%
+                           2%     -0.67    98.0%     97.5%             93.6%       93.0%        60.8%
+                           5%     -0.45    95.0%     95.2%             95.0%       96.0%        68.6%
+                           8%     -0.26    92.0%     92.8%             95.7%       97.0%        86.3%
+
+Notes:
+- oos_dev lines were used while exploring; oos_test (49 fresh lines) is the honest number, about 70% with roughly +/-7 points of uncertainty.
+- Leaks: name questions, bank hours, balance/loan/credit-score questions, vague help requests.
+- A threshold alone cannot fix this; next step is an out_of_scope training class.
