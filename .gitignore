@@ -44,3 +44,4 @@ outputs/
 .ruff_cache/
 .mypy_cache/
 *.zip
+.gradio/

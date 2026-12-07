@@ -1,376 +1,369 @@
-What is the name of this bank?
-Do you know my name?
-What's the phone number of the bank manager?
-How many branches does this bank have?
-In which year was this bank established?
-Is the bank open every day?
-Do you know the names of all branch managers?
-Will the bank be open tomorrow?
-Who is in charge of this branch?
-Can I contact the bank online?
-What's the current balance in my account?
-Can you find my account number?
-How many loans do I currently have?
-What's the current interest rate?
-What's my current credit score?
-What's the minimum balance I need to maintain?
-I want to apply for a loan.
-I need to borrow some money. Can you help?
-How can I avoid a BankLink issue?
-The bank isn't approving my new loan. What should I do?
-I need the cashier's phone number.
-I want to add my wife to my joint account.
-I'd like to transfer my account to another branch.
-Which branch would be better for me?
-I want to deactivate my UPI service.
-Should I use Google Pay or BHIM?
-Is Paytm any good?
-Is Google Pay trustworthy?
-When is the best time to apply for a loan?
-Can you tell me my account status?
-How can I check whether my account is active?
-When does the bank open?
-What time does the bank close?
-Will banks be closed on 2 October?
-I'm having an issue with my account.
-Can I receive money without having a bank account?
-Will UPI work today?
-How do I register for UPI through my bank?
-I want to activate UPI on my phone.
-Which is the best bank in India?
-I don't like Google Pay.
-I want to switch to BHIM UPI.
-Can I get the cashier's contact details?
-Does this branch have air conditioning?
-Is it necessary to visit the branch every day?
-Can you give me all the information about this bank?
-I want to see my friend's account details.
-I need to know about my father's bank account.
-Can you get all the information linked to this account?
-Can you give me someone else's account password?
-I want to withdraw money from another person's account.
-You're very kind.
-Can you suggest a cute name for me?
-Can I give you a nickname?
-You're not a very good AI.
-Can we be friends?
-Who's our Prime Minister?
-Have you heard of Virat Kohli?
-I'm a big fan of Sushant Singh Rajput.
-What's the weather like today?
-Suggest a new song for me.
-I'm upset with you.
-You won't forget me, will you?
-Okay, you're my good friend now.
-Tell me a story.
-I won't talk to you anymore.
-We shall overcome.
-Good morning!
-Have a good day.
+...
+??!!
+???
+123456
+aaaaa
+Aaj bahut thand lag rahi hai.
+Aaj ghar par hi rehne ka mann hai.
+Aaj ka din bahut boring hai.
+Aaj kuch naya karne ka mann hai.
+Aaj mera mood bahut achha hai.
+Aaj mood off hai, kuch funny bolo.
+Aapka din kaisa raha?
+Aapko kaunsi jagah sabse zyada pasand hai?
+Aap kya kar rahe ho?
+abcxyz
 Apples are red.
+Are digital payments used in other countries?
+Are you doing okay?
+asdfghjkl
+asdkj 123
+Bas aise hi message kiya.
 Because it was raining.
-I need money to buy a car.
-Is this a leap year?
+Bhai, ek baat poochni thi.
+blah blah blah
+bruh
+Can I contact the bank online?
+Can I get the cashier's contact details?
+Can I give you a nickname?
+Can I install two payment apps on one phone?
+Can I receive money without having a bank account?
 Can I talk to you again?
-Do you know Rohit Sharma?
+Can I use contactless payments while travelling?
+Can one phone have more than one UPI app?
+Can QR codes store information?
+Can we be friends?
+Can you explain capital gains tax?
+Can you explain life insurance?
+Can you explain photosynthesis?
+Can you explain tax deductions simply?
+Can you explain the difference between term and whole life insurance?
 Can you find Hardik Pandya's phone number?
-Do you have some time today?
-How are you?
-What's your name?
-I have an iPhone.
-I love BMW cars.
-She loves me.
-I want to visit Kashmir.
-We'll be friends forever.
-Did you go to the bank yesterday?
-Do you like going to college every day?
-Is college better than school?
-Please give me a proper answer.
-I need an answer right now.
-You're not explaining it properly.
-Why did you give me the wrong answer?
-What's your favourite movie?
-I'm feeling a little lonely today.
-Can you tell me a joke?
-I had a really good day.
-I'm bored. What should I do?
-Talk to me for a minute.
-See you tomorrow.
-Take care of yourself.
-Hey, can I ask you something?
-I'm not feeling great today.
-Can you stay here for a bit?
-What's your opinion on rainy days?
-I forgot what I was going to say.
-That sounds interesting.
-I miss my school days.
-Can you recommend a good comedy film?
-I watched a great movie last night.
-I like listening to music.
-Do you think cats are better than dogs?
-I'm just passing the time.
-Could you tell me a fun fact?
-What's happening in the world of space exploration?
-Can you help me?
-I need some assistance.
-Something isn't right.
-I have a problem.
-Please help me out.
-I don't know what to do.
-Can you sort this out for me?
-I'm having a hard time with something.
-I could use your support.
-Something's been bothering me.
+Can you find my account number?
+Can you get all the information linked to this account?
+Can you give me all the information about this bank?
+Can you give me someone else's account password?
 Can you guide me?
-I'm stuck.
-I need a little help.
-Nothing is working properly.
-Please do something.
-I'm confused about something.
-Could you explain this?
-I need a solution quickly.
-I can't figure it out.
-Something unexpected happened.
-Could you assist me with this?
-I'm not sure what's going on.
-Please tell me what I should do.
-I need someone to guide me.
-Can you look into this?
+Can you help me?
 Can you help me understand what's happening?
-I don't know where to start.
-I'm having trouble with this.
-Could you give me a hand?
-I need help with something, but I'm not sure how to explain it.
-Could you repeat that once?
-I still don't get it.
-This is getting frustrating.
+Can you look into this?
 Can you make it simpler?
-Please wait a second.
-I have no idea.
-I need someone to explain this to me.
-Hi there!
-Hello, bro!
-Hey, what's up?
+Can you recommend a good comedy film?
+Can you sort this out for me?
+Can you stay here for a bit?
+Can you suggest a cute name for me?
+Can you tell me a joke?
+Can you tell me my account status?
+Chalo, kahin ghoomne chalte hain.
+Could you assist me with this?
+Could you explain this?
+Could you give me a hand?
+Could you repeat that once?
+Could you tell me a fun fact?
+Did you go to the bank yesterday?
+Does this branch have air conditioning?
+Do you have some time today?
+Do you know my name?
+Do you know Rohit Sharma?
+Do you know the names of all branch managers?
+Do you like going to college every day?
+Do you think cats are better than dogs?
+Explain machine learning in simple words.
 Good afternoon!
 Good evening, buddy.
-How are you doing today?
-What's going on?
-Nice to meet you.
-Long time no see.
-Are you doing okay?
-Hey, are you free right now?
-How has your day been?
-Hope you're doing well.
-What's new?
-See you later. Take care!
-Hey!
-Hello, how's it going?
-Morning!
-What's happening?
-It's good to see you.
-Who invented the telephone?
-What's the capital of Japan?
-How many planets are in our solar system?
-Why does the sky look blue?
-Who is credited with discovering gravity?
-What is artificial intelligence?
-Explain machine learning in simple words.
-How does the internet work?
-What is the speed of light?
-Which is the largest ocean in the world?
-Who is the President of India?
-When did India become independent?
-What is India's national animal?
-How many states are there in India?
-Who founded Microsoft?
-Who is the CEO of Google?
-Which team won the last Cricket World Cup?
-Who's your favourite cricketer?
-Why is Virat Kohli so popular?
-How many players are on a football team?
-When are the next Olympic Games?
-Which sport is most popular in India?
-Tell me something about Lionel Messi.
-Who is the fastest runner in the world?
-What's the difference between cricket and football?
-How do I make chicken biryani?
-What's your favourite food?
-Is pizza healthier than a burger?
-How do I make a cup of tea?
-Suggest a good vegetarian dinner.
-Why do onions make us cry?
-Which fruit has the most vitamin C?
-How do I bake a chocolate cake?
-What should I eat for breakfast?
-Is it okay to drink coffee every day?
-Suggest some beautiful places in India.
-When is the best time to visit Darjeeling?
-How can I plan a trip to Goa?
-Which country is best for tourism?
-Tell me about the Taj Mahal.
-How far is Delhi from Mumbai?
-I'd like to travel abroad.
-Suggest a nice holiday destination.
-What should I pack for a trip to the mountains?
-Who wrote Romeo and Juliet?
-Why do leaves change colour?
-How do airplanes stay in the air?
-What causes earthquakes?
-How many bones are in the human body?
-Can you explain photosynthesis?
-Why is the ocean salty?
-Which language has the most native speakers?
-What is the tallest mountain in the world?
-How does a rainbow form?
-What does NASA stand for?
-Why do stars twinkle at night?
-How deep is the Mariana Trench?
-Who painted the Mona Lisa?
-What is the smallest country in the world?
-Why do we have different seasons?
-How do plants make their food?
-Which planet is closest to the Sun?
-What's the boiling point of water?
-Who was the first person to walk on the Moon?
-How many colours are there in a rainbow?
-What is the largest desert on Earth?
-asdfghjkl
-hmm
-ok
-???
-...
-lol
+Good morning!
 hahaha
-ummm
-yessss
-noooo
-abcxyz
-qwerty
-123456
-whattt
-idk
-huh?
-hmm, okay
-blah blah blah
-kjshdfkjsh
-just like that
-kk
-??!!
-aaaaa
-I dunno
-whatever
-test test
-....okay
+Have a good day.
+Have you heard of Virat Kohli?
+Hello, bro!
+Hello, how's it going?
+Hey!
+Hey, are you free right now?
+Hey, can I ask you something?
+Hey, what's up?
+Hi there!
+hmm
 hmmmmm
-bruh
-asdkj 123
-What does EMI stand for?
-What's the difference between EMI and interest?
-What is a mortgage?
-How does a home mortgage work?
-What's the difference between a home loan and a mortgage?
-Can you explain life insurance?
-What is term insurance?
-Why do people buy health insurance?
-What does insurance premium mean?
-What happens if I miss an insurance payment?
-What is a fixed deposit?
-Is a fixed deposit better than a savings account?
-What is a recurring deposit?
-What's the difference between an FD and an RD?
-How does compound interest work?
-What is income tax?
-Why do people have to pay taxes?
-What is GST in India?
-Can you explain tax deductions simply?
-What is an income tax return?
-What are stocks?
-How does the stock market work?
-What's the difference between stocks and mutual funds?
-Why do stock prices rise and fall?
-What is a dividend?
-What is a mortgage down payment?
-What does insurance coverage mean?
-Can you explain the difference between term and whole life insurance?
-What is a tax refund?
-What does inflation mean?
-What is a health insurance deductible?
-What does a stock exchange do?
-Can you explain capital gains tax?
-What is a pension plan?
-How does a credit card reward programme work?
-What is the meaning of annual percentage rate?
-What is the difference between an ETF and a mutual fund?
-What does a home insurance policy usually cover?
-Why do people invest in government bonds?
-What is a bond in investing?
+hmm, okay
+Hope you're doing well.
 How are mutual fund returns calculated?
-What does an insurance nominee do?
-Why do people invest in gold?
-Kya haal hai, bhai?
-Mujhe aapse kuch baat karni hai.
-Aaj mera mood bahut achha hai.
-Kya aap meri baat sun rahe hain?
-Mujhe kuch samajh nahi aa raha.
-Aap kya kar rahe ho?
-Kal mausam bahut achha tha.
-Mujhe koi achhi movie suggest karo.
-Kya tum cricket dekhte ho?
-Main kal college nahi jaunga.
-Mujhe Python programming seekhni hai.
-Aaj bahut thand lag rahi hai.
-Tumhara favourite actor kaun hai?
-Mere saath koi game kheloge?
-Mujhe ghar jaana hai.
-Kya tum mujhe English sikha sakte ho?
-Yaar, mujhe bahut bhookh lagi hai.
-Aaj ka din bahut boring hai.
-Mujhe ek funny joke sunao.
-Chalo, kahin ghoomne chalte hain.
-Kya aap free ho abhi?
-Mujhe thodi der baat karni hai.
-Aaj kuch naya karne ka mann hai.
-Tum kal kahan gaye the?
-Mujhe ye gaana bahut pasand hai.
-Aapka din kaisa raha?
-Mera phone hang ho raha hai.
-Kal milte hain, theek hai?
-Zara dheere bolna, mujhe samajh nahi aaya.
-Mujhe ek nayi skill seekhni hai.
-Aaj mood off hai, kuch funny bolo.
-Bhai, ek baat poochni thi.
-Mujhe samajh nahi aa raha ki kya karun.
-Aaj ghar par hi rehne ka mann hai.
-Tumhe kaunsa music pasand hai?
-Thoda time milega kya?
-Mujhe kal subah jaldi uthna hai.
-Yeh idea kaafi interesting hai.
-Kya tumne lunch kar liya?
-Mujhe ek achhi book recommend karo.
-Mujhe aaj bahar ghoomne jaana hai.
-Aapko kaunsi jagah sabse zyada pasand hai?
-Bas aise hi message kiya.
-Kuch khaas nahi, bas bore ho raha hoon.
-What's the full form of UPI?
-Why are digital payments becoming so popular?
-What's the difference between a QR code and a barcode?
-Are digital payments used in other countries?
-Which is better, Google Pay or PhonePe?
-Why do people use mobile payment apps?
-What is a UPI PIN?
-Can I install two payment apps on one phone?
-What's the difference between NFC and UPI?
-Why are cashless transactions becoming common?
-What does the UPI app do?
-Can QR codes store information?
+How are you?
+How can I avoid a BankLink issue?
+How can I check whether my account is active?
+How can I plan a trip to Goa?
+How do airplanes stay in the air?
+How does a credit card reward programme work?
+How does a home mortgage work?
+How does a rainbow form?
+How does compound interest work?
+How does the internet work?
+How does the stock market work?
+How do I bake a chocolate cake?
+How do I make a cup of tea?
+How do I make chicken biryani?
+How do I register for UPI through my bank?
+How do plants make their food?
+How far is Delhi from Mumbai?
+How has your day been?
+How many bones are in the human body?
+How many branches does this bank have?
+How many colours are there in a rainbow?
+How many loans do I currently have?
+How many planets are in our solar system?
+How many players are on a football team?
+How many states are there in India?
+huh?
+I can't figure it out.
+I could use your support.
+idk
+I'd like to transfer my account to another branch.
+I'd like to travel abroad.
+I don't know what to do.
+I don't know where to start.
+I don't like Google Pay.
+I dunno
+I forgot what I was going to say.
+I had a really good day.
+I have an iPhone.
+I have a problem.
+I have no idea.
+I like listening to music.
+I love BMW cars.
+I'm a big fan of Sushant Singh Rajput.
+I'm bored. What should I do?
+I'm confused about something.
+I'm feeling a little lonely today.
+I'm having a hard time with something.
+I'm having an issue with my account.
+I'm having trouble with this.
+I miss my school days.
+I'm just passing the time.
+I'm not feeling great today.
+I'm not sure what's going on.
+I'm stuck.
+I'm upset with you.
+I need a little help.
+I need an answer right now.
+I need a solution quickly.
+I need help with something, but I'm not sure how to explain it.
+I need money to buy a car.
+I need some assistance.
+I need someone to explain this to me.
+I need someone to guide me.
+I need the cashier's phone number.
+I need to borrow some money. Can you help?
+I need to know about my father's bank account.
+In which year was this bank established?
+Is a fixed deposit better than a savings account?
+Is college better than school?
 Is contactless payment the same as tap to pay?
-Which payment apps are popular in India?
-Why do some people still prefer cash?
-Can one phone have more than one UPI app?
-What is a QR payment?
-Why is my payment app asking for an update?
-Can I use contactless payments while travelling?
-What is a digital wallet?
-What is a payment gateway?
-Why do apps use two-factor authentication?
+Is Google Pay trustworthy?
+Is it necessary to visit the branch every day?
+Is it okay to drink coffee every day?
+Is Paytm any good?
+Is pizza healthier than a burger?
+Is the bank open every day?
+Is this a leap year?
+I still don't get it.
+It's good to see you.
+I want to activate UPI on my phone.
+I want to add my wife to my joint account.
+I want to apply for a loan.
+I want to deactivate my UPI service.
+I want to see my friend's account details.
+I want to switch to BHIM UPI.
+I want to visit Kashmir.
+I want to withdraw money from another person's account.
+I watched a great movie last night.
+I won't talk to you anymore.
+just like that
+Kal mausam bahut achha tha.
+Kal milte hain, theek hai?
+kjshdfkjsh
+kk
+Kuch khaas nahi, bas bore ho raha hoon.
+Kya aap free ho abhi?
+Kya aap meri baat sun rahe hain?
+Kya haal hai, bhai?
+Kya tum cricket dekhte ho?
+Kya tum mujhe English sikha sakte ho?
+Kya tumne lunch kar liya?
+lol
+Long time no see.
+Main kal college nahi jaunga.
+Mera phone hang ho raha hai.
+Mere saath koi game kheloge?
+Morning!
+Mujhe aaj bahar ghoomne jaana hai.
+Mujhe aapse kuch baat karni hai.
+Mujhe ek achhi book recommend karo.
+Mujhe ek funny joke sunao.
+Mujhe ek nayi skill seekhni hai.
+Mujhe ghar jaana hai.
+Mujhe kal subah jaldi uthna hai.
+Mujhe koi achhi movie suggest karo.
+Mujhe kuch samajh nahi aa raha.
+Mujhe Python programming seekhni hai.
+Mujhe samajh nahi aa raha ki kya karun.
+Mujhe thodi der baat karni hai.
+Mujhe ye gaana bahut pasand hai.
+Nice to meet you.
+noooo
+Nothing is working properly.
+ok
+....okay
+Okay, you're my good friend now.
+Please do something.
+Please give me a proper answer.
+Please help me out.
+Please tell me what I should do.
+Please wait a second.
+qwerty
+See you later. Take care!
+See you tomorrow.
+She loves me.
+Should I use Google Pay or BHIM?
+Something isn't right.
+Something's been bothering me.
+Something unexpected happened.
+Suggest a good vegetarian dinner.
+Suggest a new song for me.
+Suggest a nice holiday destination.
+Suggest some beautiful places in India.
+Take care of yourself.
+Talk to me for a minute.
+Tell me about the Taj Mahal.
+Tell me a story.
+Tell me something about Lionel Messi.
+test test
+That sounds interesting.
+The bank isn't approving my new loan. What should I do?
+This is getting frustrating.
+Thoda time milega kya?
+Tumhara favourite actor kaun hai?
+Tumhe kaunsa music pasand hai?
+Tum kal kahan gaye the?
+ummm
+We'll be friends forever.
+We shall overcome.
+What are stocks?
+What does a home insurance policy usually cover?
+What does an insurance nominee do?
+What does a stock exchange do?
+What does EMI stand for?
+What does inflation mean?
+What does insurance coverage mean?
+What does insurance premium mean?
+What does NASA stand for?
 What does scan and pay mean?
+What does the UPI app do?
+whatever
+What happens if I miss an insurance payment?
+What is a bond in investing?
+What is a digital wallet?
+What is a dividend?
+What is a fixed deposit?
+What is a health insurance deductible?
+What is a mortgage?
+What is a mortgage down payment?
+What is an income tax return?
+What is a payment gateway?
+What is a pension plan?
+What is a QR payment?
+What is a recurring deposit?
+What is a tax refund?
+What is a UPI PIN?
+What is GST in India?
+What is income tax?
+What is India's national animal?
+What is term insurance?
+What is the difference between an ETF and a mutual fund?
+What is the largest desert on Earth?
+What is the meaning of annual percentage rate?
+What is the name of this bank?
+What is the smallest country in the world?
+What is the speed of light?
+What's going on?
+What's happening?
+What's happening in the world of space exploration?
+What should I eat for breakfast?
+What should I pack for a trip to the mountains?
+What's my current credit score?
+What's new?
+What's the boiling point of water?
+What's the capital of Japan?
+What's the current balance in my account?
+What's the current interest rate?
+What's the difference between a home loan and a mortgage?
+What's the difference between an FD and an RD?
+What's the difference between a QR code and a barcode?
+What's the difference between cricket and football?
+What's the difference between EMI and interest?
+What's the difference between NFC and UPI?
+What's the difference between stocks and mutual funds?
+What's the full form of UPI?
+What's the minimum balance I need to maintain?
+What's the phone number of the bank manager?
+What's the weather like today?
+What's your favourite food?
+What's your favourite movie?
+What's your name?
+What's your opinion on rainy days?
+What time does the bank close?
+whattt
+When are the next Olympic Games?
+When did India become independent?
+When does the bank open?
+When is the best time to apply for a loan?
+When is the best time to visit Darjeeling?
+Which branch would be better for me?
+Which country is best for tourism?
+Which fruit has the most vitamin C?
+Which is better, Google Pay or PhonePe?
+Which is the best bank in India?
+Which is the largest ocean in the world?
+Which language has the most native speakers?
+Which payment apps are popular in India?
+Which planet is closest to the Sun?
+Which sport is most popular in India?
+Which team won the last Cricket World Cup?
+Who founded Microsoft?
+Who is credited with discovering gravity?
+Who is in charge of this branch?
+Who is the CEO of Google?
+Who is the fastest runner in the world?
+Who is the President of India?
+Who painted the Mona Lisa?
+Who's our Prime Minister?
+Who's your favourite cricketer?
+Who was the first person to walk on the Moon?
+Who wrote Romeo and Juliet?
+Why are cashless transactions becoming common?
+Why are digital payments becoming so popular?
+Why did you give me the wrong answer?
+Why do apps use two-factor authentication?
+Why does the sky look blue?
+Why do leaves change colour?
+Why do onions make us cry?
+Why do people buy health insurance?
+Why do people have to pay taxes?
+Why do people invest in gold?
+Why do people invest in government bonds?
+Why do people use mobile payment apps?
+Why do some people still prefer cash?
+Why do stars twinkle at night?
+Why do stock prices rise and fall?
+Why do we have different seasons?
+Why is my payment app asking for an update?
+Why is Virat Kohli so popular?
+Will banks be closed on 2 October?
+Will the bank be open tomorrow?
+Will UPI work today?
+Yaar, mujhe bahut bhookh lagi hai.
+Yeh idea kaafi interesting hai.
+yessss
+You're not a very good AI.
+You're not explaining it properly.
+You're very kind.
+You won't forget me, will you?
+Zara dheere bolna, mujhe samajh nahi aaya.
