@@ -1,0 +1,51 @@
+{"text": "whats ur name ?", "pred": "out_of_scope", "prob": 0.999717652797699, "margin": 0.9995092749595642, "raw_logp": -0.0004786657518707216}
+{"text": "plz help me bro", "pred": "out_of_scope", "prob": 0.9999063014984131, "margin": 0.9998838305473328, "raw_logp": -0.0005764083471149206}
+{"text": "I need your help", "pred": "out_of_scope", "prob": 0.9998897314071655, "margin": 0.9998630881309509, "raw_logp": -0.0006762478733435273}
+{"text": "Hlo how are you ?", "pred": "out_of_scope", "prob": 0.9999977350234985, "margin": 0.9999970197677612, "raw_logp": -0.00013279645645525306}
+{"text": "Can u guess my name ?", "pred": "out_of_scope", "prob": 0.9996379613876343, "margin": 0.9993646740913391, "raw_logp": -0.0005769705749116838}
+{"text": "You are not smart like me!", "pred": "out_of_scope", "prob": 0.9995688796043396, "margin": 0.9991544485092163, "raw_logp": -0.000845013651996851}
+{"text": "is bank open today ?", "pred": "out_of_scope", "prob": 0.9957430958747864, "margin": 0.992316484451294, "raw_logp": -0.005955236032605171}
+{"text": "bro help me for new account create.", "pred": "terminate_account", "prob": 0.8838683366775513, "margin": 0.8526514768600464, "raw_logp": -0.28251445293426514}
+{"text": "what is my name ?", "pred": "out_of_scope", "prob": 0.9988452196121216, "margin": 0.9980595707893372, "raw_logp": -0.0014268453232944012}
+{"text": "WHich colour I like did you know ?", "pred": "out_of_scope", "prob": 0.9986543655395508, "margin": 0.997890293598175, "raw_logp": -0.0022372002713382244}
+{"text": "what is the stock price ?", "pred": "out_of_scope", "prob": 0.9994783997535706, "margin": 0.9991636872291565, "raw_logp": -0.0012199218617752194}
+{"text": "Did you lmow about crypto treading ?", "pred": "out_of_scope", "prob": 0.9799968004226685, "margin": 0.9707804918289185, "raw_logp": -0.03527781739830971}
+{"text": "What is my credit score ?", "pred": "out_of_scope", "prob": 0.9912580847740173, "margin": 0.9835286736488342, "raw_logp": -0.009689854457974434}
+{"text": "how I better my credit score ?", "pred": "out_of_scope", "prob": 0.9797955751419067, "margin": 0.9704504013061523, "raw_logp": -0.5351953506469727}
+{"text": "mutual funds is good or bad ?", "pred": "out_of_scope", "prob": 0.9999419450759888, "margin": 0.9999181032180786, "raw_logp": -0.0004934839089401066}
+{"text": "process of home loan.", "pred": "out_of_scope", "prob": 0.9999425411224365, "margin": 0.9999006986618042, "raw_logp": -0.006730159278959036}
+{"text": "what is the interest for education loan ?", "pred": "out_of_scope", "prob": 0.9946048855781555, "margin": 0.9910774230957031, "raw_logp": -0.011106624267995358}
+{"text": "What is mortgage rates ?", "pred": "out_of_scope", "prob": 0.9999773502349854, "margin": 0.9999618530273438, "raw_logp": -0.00035498631768859923}
+{"text": "What is cheque book did you know ?", "pred": "out_of_scope", "prob": 0.8510424494743347, "margin": 0.7360594272613525, "raw_logp": -0.16396600008010864}
+{"text": "how much amount i need to pay for car insurance ?", "pred": "out_of_scope", "prob": 0.9971638321876526, "margin": 0.9964607357978821, "raw_logp": -0.015728266909718513}
+{"text": "Did you know UPI ?", "pred": "out_of_scope", "prob": 0.9999911785125732, "margin": 0.9999884963035583, "raw_logp": -0.0002525938907638192}
+{"text": "UPI daily limites In india ?", "pred": "out_of_scope", "prob": 0.9989952445030212, "margin": 0.9980262517929077, "raw_logp": -0.0019512152066454291}
+{"text": "Bank bakar haii", "pred": "out_of_scope", "prob": 0.9999918937683105, "margin": 0.9999893307685852, "raw_logp": -0.00017201439186464995}
+{"text": "Bank is not working well for me", "pred": "out_of_scope", "prob": 0.9900851249694824, "margin": 0.9815430641174316, "raw_logp": -0.010491479188203812}
+{"text": "Paise nahi hai mere pas", "pred": "out_of_scope", "prob": 0.998664379119873, "margin": 0.9981086254119873, "raw_logp": -0.0029335818253457546}
+{"text": "kya tum mujhe kuch udhar de sakte ho ?", "pred": "out_of_scope", "prob": 0.9999936819076538, "margin": 0.9999916553497314, "raw_logp": -0.00033018807880580425}
+{"text": "kya kal bank khula hai ?", "pred": "out_of_scope", "prob": 0.9998944997787476, "margin": 0.9998252391815186, "raw_logp": -0.0003343636926729232}
+{"text": "EMI ke paise nahii haii", "pred": "out_of_scope", "prob": 0.9998152852058411, "margin": 0.9997380971908569, "raw_logp": -0.0023496488574892282}
+{"text": "Bank ke surver down haii kya ?", "pred": "out_of_scope", "prob": 0.9984656572341919, "margin": 0.9980988502502441, "raw_logp": -0.0036646525841206312}
+{"text": "Aj bank open hai ?", "pred": "out_of_scope", "prob": 0.9997169375419617, "margin": 0.9994598627090454, "raw_logp": -0.00046212610322982073}
+{"text": "I have a problem please help me", "pred": "out_of_scope", "prob": 0.9998235106468201, "margin": 0.9997585415840149, "raw_logp": -0.0006169552216306329}
+{"text": "can U say what is my current balance ?", "pred": "out_of_scope", "prob": 0.9014719724655151, "margin": 0.8146530985832214, "raw_logp": -0.10680762678384781}
+{"text": "Please check my my EMI ammount ?", "pred": "out_of_scope", "prob": 0.9239187836647034, "margin": 0.9001703262329102, "raw_logp": -0.16150541603565216}
+{"text": "please delay my emi", "pred": "out_of_scope", "prob": 0.8286523222923279, "margin": 0.7672141194343567, "raw_logp": -0.26071274280548096}
+{"text": "Please help me", "pred": "out_of_scope", "prob": 0.9997887015342712, "margin": 0.9996691942214966, "raw_logp": -0.0007427078089676797}
+{"text": "Can u give me Bank manager number ?", "pred": "out_of_scope", "prob": 0.9687374830245972, "margin": 0.9562386870384216, "raw_logp": -0.03606706112623215}
+{"text": "please find my loan amount", "pred": "out_of_scope", "prob": 0.9936134219169617, "margin": 0.9907583594322205, "raw_logp": -0.009680775925517082}
+{"text": "please check my due for the current account", "pred": "card_payment_not_recognised", "prob": 0.4880995750427246, "margin": 0.32056236267089844, "raw_logp": -1.2939181327819824}
+{"text": "What your name AI ?", "pred": "out_of_scope", "prob": 0.999702513217926, "margin": 0.9994280934333801, "raw_logp": -0.0005729097174480557}
+{"text": "did u have any nickname ?/", "pred": "out_of_scope", "prob": 0.9991389513015747, "margin": 0.9985633492469788, "raw_logp": -0.0012731968890875578}
+{"text": "todays wether please", "pred": "out_of_scope", "prob": 0.9998472929000854, "margin": 0.99973064661026, "raw_logp": -0.000342102866852656}
+{"text": "I love my family", "pred": "out_of_scope", "prob": 0.999915599822998, "margin": 0.9998680949211121, "raw_logp": -0.00044913298916071653}
+{"text": "WHat is the colour of the bank logo", "pred": "out_of_scope", "prob": 0.9972084164619446, "margin": 0.9952406883239746, "raw_logp": -0.003563466714695096}
+{"text": "did you are happy to talk with me", "pred": "out_of_scope", "prob": 0.9999041557312012, "margin": 0.9998131394386292, "raw_logp": -0.00023662103922106326}
+{"text": "how I am ?", "pred": "out_of_scope", "prob": 0.9992114305496216, "margin": 0.9988604187965393, "raw_logp": -0.0013723851880058646}
+{"text": "Suggest me a good song", "pred": "out_of_scope", "prob": 0.9999984502792358, "margin": 0.9999978542327881, "raw_logp": -0.00036904437001794577}
+{"text": "I have a good mane for you", "pred": "out_of_scope", "prob": 0.9998618364334106, "margin": 0.9998300671577454, "raw_logp": -0.0005031321779824793}
+{"text": "Will she love me ?", "pred": "out_of_scope", "prob": 0.9998461008071899, "margin": 0.9997121691703796, "raw_logp": -0.0007546000415459275}
+{"text": "can i get your number /", "pred": "out_of_scope", "prob": 0.9992532134056091, "margin": 0.9986876845359802, "raw_logp": -0.0010363215114921331}
+{"text": "good night", "pred": "out_of_scope", "prob": 0.9999995231628418, "margin": 0.9999994039535522, "raw_logp": -0.0001618814712855965}
+{"text": "Why are u so angry ?", "pred": "out_of_scope", "prob": 0.9999064207077026, "margin": 0.999874472618103, "raw_logp": -0.00042363989632576704}

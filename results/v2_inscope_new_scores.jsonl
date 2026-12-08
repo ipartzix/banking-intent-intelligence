@@ -1,0 +1,13 @@
+{"text": "My card never came", "pred": "card_arrival", "prob": 0.9956271648406982, "margin": 0.9928723573684692, "raw_logp": -0.005429907701909542}
+{"text": "transfer to my friend failed", "pred": "transfer_not_received_by_recipient", "prob": 0.8510407209396362, "margin": 0.7063709497451782, "raw_logp": -0.17547211050987244}
+{"text": "I lost my wallet and my card was in it", "pred": "lost_or_stolen_card", "prob": 0.981006920337677, "margin": 0.9654093384742737, "raw_logp": -0.02260209433734417}
+{"text": "Why was my top-up cancelled?", "pred": "top_up_reverted", "prob": 0.9988889098167419, "margin": 0.9977901577949524, "raw_logp": -0.001721158274449408}
+{"text": "I need to change my PIN", "pred": "change_pin", "prob": 0.999962329864502, "margin": 0.9999263882637024, "raw_logp": -0.0005576962721534073}
+{"text": "How long does a transfer from abroad take?", "pred": "transfer_timing", "prob": 0.7494409084320068, "margin": 0.5100417733192444, "raw_logp": -0.29002392292022705}
+{"text": "I see a charge on my statement that I do not recognise", "pred": "card_payment_not_recognised", "prob": 0.9925147891044617, "margin": 0.9879201650619507, "raw_logp": -0.008155948482453823}
+{"text": "Can I get a Mastercard instead of Visa?", "pred": "visa_or_mastercard", "prob": 1.0, "margin": 0.9999999403953552, "raw_logp": -0.000402185192797333}
+{"text": "My contactless payments are not working", "pred": "contactless_not_working", "prob": 0.9999061822891235, "margin": 0.9998719692230225, "raw_logp": -0.0009460505680181086}
+{"text": "The exchange rate on my purchase looks wrong", "pred": "card_payment_wrong_exchange_rate", "prob": 0.9999480247497559, "margin": 0.9999069571495056, "raw_logp": -0.0005581789882853627}
+{"text": "I forgot my passcode", "pred": "passcode_forgotten", "prob": 1.0, "margin": 1.0, "raw_logp": -0.00034627894638106227}
+{"text": "My identity verification keeps failing", "pred": "unable_to_verify_identity", "prob": 0.985475480556488, "margin": 0.9728639125823975, "raw_logp": -0.01649860292673111}
+{"text": "I was charged twice at a restaurant", "pred": "transaction_charged_twice", "prob": 0.9999645948410034, "margin": 0.9999496340751648, "raw_logp": -0.024353256449103355}

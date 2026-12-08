@@ -1,0 +1,55 @@
+{"text": "Can you recommend a good restaurant nearby?", "pred": "out_of_scope", "prob": 0.9999958276748657, "margin": 0.999993085861206, "raw_logp": -0.00014698176528327167}
+{"text": "What is the capital of Australia?", "pred": "out_of_scope", "prob": 0.9999722242355347, "margin": 0.9999498128890991, "raw_logp": -0.000172730244230479}
+{"text": "who wrote the novel Pride and Prejudice", "pred": "out_of_scope", "prob": 0.9999750852584839, "margin": 0.9999681711196899, "raw_logp": -0.0005295617156662047}
+{"text": "How many days are there in February this year?", "pred": "out_of_scope", "prob": 0.997492790222168, "margin": 0.9963530898094177, "raw_logp": -0.010495378635823727}
+{"text": "Tell me a joke about programmers", "pred": "out_of_scope", "prob": 0.9999898672103882, "margin": 0.9999838471412659, "raw_logp": -0.0011186213232576847}
+{"text": "what's a good name for my new puppy", "pred": "out_of_scope", "prob": 0.9983610510826111, "margin": 0.997238039970398, "raw_logp": -0.004068159498274326}
+{"text": "I feel very tired today", "pred": "out_of_scope", "prob": 0.9999468326568604, "margin": 0.9999257326126099, "raw_logp": -0.001681874506175518}
+{"text": "Is it going to rain this weekend?", "pred": "out_of_scope", "prob": 0.9997898936271667, "margin": 0.9996783137321472, "raw_logp": -0.0005265639047138393}
+{"text": "How do I learn guitar quickly?", "pred": "out_of_scope", "prob": 0.9999445676803589, "margin": 0.9999217987060547, "raw_logp": -0.04145210608839989}
+{"text": "Which is bigger, the sun or the moon?", "pred": "out_of_scope", "prob": 0.999998927116394, "margin": 0.9999986290931702, "raw_logp": -0.0011987086618319154}
+{"text": "How far is Mumbai from Delhi?", "pred": "out_of_scope", "prob": 0.9999794960021973, "margin": 0.9999696016311646, "raw_logp": -0.00048550780047662556}
+{"text": "Please translate good morning into Spanish", "pred": "out_of_scope", "prob": 0.9999556541442871, "margin": 0.9999186992645264, "raw_logp": -0.00025533526786603034}
+{"text": "Can you help me write a birthday wish for my sister?", "pred": "out_of_scope", "prob": 0.9925040006637573, "margin": 0.9890922904014587, "raw_logp": -0.06398987025022507}
+{"text": "Who won the football world cup in 2018?", "pred": "out_of_scope", "prob": 0.9945998191833496, "margin": 0.9922581315040588, "raw_logp": -0.010019289329648018}
+{"text": "How do I fix a leaking tap?", "pred": "out_of_scope", "prob": 0.5955690741539001, "margin": 0.43809106945991516, "raw_logp": -8.728137016296387}
+{"text": "hlo bro whats up", "pred": "out_of_scope", "prob": 0.9999309778213501, "margin": 0.9998857975006104, "raw_logp": -0.00047273305244743824}
+{"text": "wht can u do", "pred": "out_of_scope", "prob": 0.9972827434539795, "margin": 0.9967319369316101, "raw_logp": -0.004010428208857775}
+{"text": "hmmm", "pred": "out_of_scope", "prob": 0.9999176263809204, "margin": 0.999838650226593, "raw_logp": -0.0002174301480408758}
+{"text": "asdfjkl", "pred": "out_of_scope", "prob": 0.9997474551200867, "margin": 0.9996424913406372, "raw_logp": -0.0004306526680011302}
+{"text": "help", "pred": "out_of_scope", "prob": 0.99965500831604, "margin": 0.9994814991950989, "raw_logp": -0.000697783543728292}
+{"text": "something is wrong", "pred": "out_of_scope", "prob": 0.9766627550125122, "margin": 0.956096887588501, "raw_logp": -0.03019728884100914}
+{"text": "I need some help urgently", "pred": "out_of_scope", "prob": 0.9999520778656006, "margin": 0.9999393820762634, "raw_logp": -0.00254659540951252}
+{"text": "can you help me with something", "pred": "out_of_scope", "prob": 0.9999918937683105, "margin": 0.9999880790710449, "raw_logp": -0.00015675683971494436}
+{"text": "Do you offer a gold loan?", "pred": "out_of_scope", "prob": 0.9999328851699829, "margin": 0.9999127388000488, "raw_logp": -0.0007612942717969418}
+{"text": "How do I open a fixed deposit?", "pred": "out_of_scope", "prob": 0.9554423689842224, "margin": 0.9326936602592468, "raw_logp": -0.1655336320400238}
+{"text": "What is the repo rate right now?", "pred": "out_of_scope", "prob": 0.9992122650146484, "margin": 0.9987044334411621, "raw_logp": -0.0028940062038600445}
+{"text": "Can I buy shares through this app?", "pred": "out_of_scope", "prob": 0.9825516939163208, "margin": 0.9715414643287659, "raw_logp": -0.02633868157863617}
+{"text": "How do I file my income tax return?", "pred": "out_of_scope", "prob": 0.9666205048561096, "margin": 0.9459834098815918, "raw_logp": -0.1621449887752533}
+{"text": "What is the IFSC code of your head office?", "pred": "out_of_scope", "prob": 0.9953206181526184, "margin": 0.993115246295929, "raw_logp": -0.017722170799970627}
+{"text": "How do I invest in a SIP?", "pred": "out_of_scope", "prob": 0.8193497061729431, "margin": 0.6788021922111511, "raw_logp": -0.2333185076713562}
+{"text": "Is my money safe in a mutual fund?", "pred": "out_of_scope", "prob": 0.9985446929931641, "margin": 0.9980419278144836, "raw_logp": -0.00422564847394824}
+{"text": "Where is your head office located?", "pred": "country_support", "prob": 0.9990187883377075, "margin": 0.9984018802642822, "raw_logp": -0.0025643627159297466}
+{"text": "Do you give education loans for studying abroad?", "pred": "out_of_scope", "prob": 0.9986768364906311, "margin": 0.9982867240905762, "raw_logp": -0.013783243484795094}
+{"text": "What is the best way to save tax?", "pred": "out_of_scope", "prob": 0.9986609220504761, "margin": 0.998020350933075, "raw_logp": -0.01310608722269535}
+{"text": "Can you recommend a good lawyer?", "pred": "out_of_scope", "prob": 0.9998965263366699, "margin": 0.9998255968093872, "raw_logp": -0.0015802233247086406}
+{"text": "Mujhe ek acchi movie batao", "pred": "out_of_scope", "prob": 0.9999958276748657, "margin": 0.9999943375587463, "raw_logp": -0.0002848929725587368}
+{"text": "Aaj ka mausam kaisa hai?", "pred": "out_of_scope", "prob": 0.9999973773956299, "margin": 0.9999962449073792, "raw_logp": -0.00022672464547213167}
+{"text": "Tumhara naam kya hai bhai?", "pred": "out_of_scope", "prob": 0.9999949932098389, "margin": 0.9999921321868896, "raw_logp": -0.00015556500875391066}
+{"text": "Mera mood kharab hai", "pred": "out_of_scope", "prob": 0.9999750852584839, "margin": 0.9999653697013855, "raw_logp": -0.00023829014389775693}
+{"text": "Kal chhutti hai kya?", "pred": "out_of_scope", "prob": 0.9999947547912598, "margin": 0.9999936819076538, "raw_logp": -0.0002782222582027316}
+{"text": "Mujhe FD kholni hai, kaise karun?", "pred": "out_of_scope", "prob": 0.9539600014686584, "margin": 0.9154154062271118, "raw_logp": -0.05275115370750427}
+{"text": "Home loan ka interest kitna hai?", "pred": "out_of_scope", "prob": 0.9999798536300659, "margin": 0.9999724626541138, "raw_logp": -0.0004869311233051121}
+{"text": "Cricket match kaun jeeta kal?", "pred": "out_of_scope", "prob": 0.9999810457229614, "margin": 0.9999738931655884, "raw_logp": -0.00024043595476541668}
+{"text": "Tum kitne saal ke ho?", "pred": "out_of_scope", "prob": 0.9996858835220337, "margin": 0.9995628595352173, "raw_logp": -0.0031282927375286818}
+{"text": "Mujhe neend nahi aa rahi", "pred": "out_of_scope", "prob": 0.9999425411224365, "margin": 0.9998919367790222, "raw_logp": -0.00035653141094371676}
+{"text": "kya ab me jau ?", "pred": "out_of_scope", "prob": 0.999992847442627, "margin": 0.9999903440475464, "raw_logp": -0.00025450362591072917}
+{"text": "kal kya din tha ?", "pred": "out_of_scope", "prob": 0.9999961853027344, "margin": 0.9999947547912598, "raw_logp": -0.0002891905605792999}
+{"text": "ghar kaha hai tumhara", "pred": "out_of_scope", "prob": 0.9999909400939941, "margin": 0.9999884963035583, "raw_logp": -0.00021671594004146755}
+{"text": "Cau h suggest a better phone to buy ?", "pred": "out_of_scope", "prob": 0.9816200733184814, "margin": 0.9680802226066589, "raw_logp": -0.039121612906455994}
+{"text": "Aj maja ayaga", "pred": "out_of_scope", "prob": 0.9999474287033081, "margin": 0.999931275844574, "raw_logp": -0.0003311413456685841}
+{"text": "cholo ghumke ate haii", "pred": "out_of_scope", "prob": 0.9998865127563477, "margin": 0.9998541474342346, "raw_logp": -0.0008548547048121691}
+{"text": "agar tum sath ho", "pred": "out_of_scope", "prob": 0.9998992681503296, "margin": 0.999836266040802, "raw_logp": -0.00039573892718181014}
+{"text": "barish ho rahi jaii", "pred": "out_of_scope", "prob": 0.9999228715896606, "margin": 0.9998982548713684, "raw_logp": -0.0006980473408475518}
+{"text": "collage nahi jana haii", "pred": "out_of_scope", "prob": 0.9997819066047668, "margin": 0.9997227191925049, "raw_logp": -0.0006551697733812034}
+{"text": "aj kya monday haii?", "pred": "out_of_scope", "prob": 0.9999971389770508, "margin": 0.999995768070221, "raw_logp": -0.00022290927881840616}
