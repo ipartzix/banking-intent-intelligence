@@ -1,3 +1,4 @@
+import argparse  # CHANGED
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +30,14 @@ def score(clf, texts):
 
 
 def main():
+    # CHANGED: --only lets you score a single set
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", default=None)
+    args = ap.parse_args()
+
+    def want(name):  # CHANGED
+        return args.only is None or name in args.only
+
     paths = ensure_data()
     df = load_split(paths["train"])
     labels = get_labels(df) + [OOS_LABEL]
@@ -48,10 +57,15 @@ def main():
 
     clf = ConstrainedClassifier(ADAPTER, labels)
 
-    val = score(clf, val_df["text"])
-    for o, g in zip(val, val_df["category"]):
-        o["gold"] = g
-    write_jsonl(Path("results/v2_val_scores.jsonl"), val)
+    # CHANGED: score val only if asked, otherwise reuse the saved scores
+    if want("val"):
+        val = score(clf, val_df["text"])
+        for o, g in zip(val, val_df["category"]):
+            o["gold"] = g
+        write_jsonl(Path("results/v2_val_scores.jsonl"), val)
+    else:
+        val = read_jsonl(Path("results/v2_val_scores.jsonl"))
+
     ind = [o for o in val if o["gold"] != OOS_LABEL]
     oosv = [o for o in val if o["gold"] == OOS_LABEL]
     print(
@@ -68,22 +82,27 @@ def main():
         return o["pred"] == OOS_LABEL or o["raw_logp"] < tau
 
     # 400 test messages
-    rows = read_jsonl(TEST_PATH)
-    test = score(clf, [r["text"] for r in rows])
-    for o, r in zip(test, rows):
-        o["gold"] = r["gold"]
-    write_jsonl(Path("results/v2_test_scores.jsonl"), test)
-    acc = np.mean([o["pred"] == o["gold"] for o in test])
-    false_oos = np.mean([o["pred"] == OOS_LABEL for o in test])
-    kept = [o for o in test if not rejected(o)]
-    kept_acc = np.mean([o["pred"] == o["gold"] for o in kept])
-    print(f"\nTEST (400): accuracy={acc:.2%}  predicted out_of_scope={false_oos:.2%}")
-    print(
-        f"  with the reject rule: coverage={len(kept) / len(test):.1%}  accuracy on answered={kept_acc:.1%}"
-    )
+    if want("test"):  # CHANGED
+        rows = read_jsonl(TEST_PATH)
+        test = score(clf, [r["text"] for r in rows])
+        for o, r in zip(test, rows):
+            o["gold"] = r["gold"]
+        write_jsonl(Path("results/v2_test_scores.jsonl"), test)
+        acc = np.mean([o["pred"] == o["gold"] for o in test])
+        false_oos = np.mean([o["pred"] == OOS_LABEL for o in test])
+        kept = [o for o in test if not rejected(o)]
+        kept_acc = np.mean([o["pred"] == o["gold"] for o in kept])
+        print(
+            f"\nTEST (400): accuracy={acc:.2%}  predicted out_of_scope={false_oos:.2%}"
+        )
+        print(
+            f"  with the reject rule: coverage={len(kept) / len(test):.1%}  accuracy on answered={kept_acc:.1%}"
+        )
 
     # off-topic sets
-    for name in ["oos_test", "oos_test2"]:
+    for name in ["oos_test", "oos_test2", "oos_hard"]:  # CHANGED: added oos_hard
+        if not want(name):  # CHANGED
+            continue
         p = Path(f"data/{name}.txt")
         if not p.exists():
             print(f"\n{name}: file not found, skipped")
@@ -103,7 +122,7 @@ def main():
 
     # new real banking messages: should NOT be rejected
     p = Path("data/inscope_new.txt")
-    if p.exists():
+    if want("inscope_new") and p.exists():  # CHANGED
         s = score(clf, load_oos_lines(p))
         write_jsonl(Path("results/v2_inscope_new_scores.jsonl"), s)
         wrong = np.mean([rejected(o) for o in s])

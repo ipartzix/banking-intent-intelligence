@@ -1,0 +1,32 @@
+{"text": "change the app language.", "pred": "edit_personal_details", "prob": 0.5842026472091675, "margin": 0.4560648202896118, "raw_logp": -1.1394689083099365}
+{"text": "please guide me the bank address.", "pred": "out_of_scope", "prob": 0.7722152471542358, "margin": 0.6135505437850952, "raw_logp": -0.2699718177318573}
+{"text": "Is tomorrow bank will open ?", "pred": "out_of_scope", "prob": 0.9038823246955872, "margin": 0.8498914837837219, "raw_logp": -0.1131211519241333}
+{"text": "what is the loan policies ?", "pred": "out_of_scope", "prob": 0.9998905658721924, "margin": 0.9998586773872375, "raw_logp": -0.0007956209592521191}
+{"text": "this bank is not good", "pred": "out_of_scope", "prob": 0.9997947812080383, "margin": 0.999717652797699, "raw_logp": -0.0005285170627757907}
+{"text": "SBI bank is better thab you", "pred": "out_of_scope", "prob": 0.9992510676383972, "margin": 0.998807966709137, "raw_logp": -0.0014799472410231829}
+{"text": "can u open a new ccount now ?", "pred": "terminate_account", "prob": 0.7738021016120911, "margin": 0.7192590832710266, "raw_logp": -0.5860908627510071}
+{"text": "did you know about this bank total revenue?", "pred": "out_of_scope", "prob": 0.999373733997345, "margin": 0.9988940954208374, "raw_logp": -0.0014177400153130293}
+{"text": "best time o visit the bank ?", "pred": "out_of_scope", "prob": 0.9905513525009155, "margin": 0.987468421459198, "raw_logp": -0.011501667089760303}
+{"text": "I hope you find the transaction ammount", "pred": "transfer_fee_charged", "prob": 0.49028638005256653, "margin": 0.33678901195526123, "raw_logp": -2.134279251098633}
+{"text": "what the rate of interest in home loan", "pred": "out_of_scope", "prob": 0.9998863935470581, "margin": 0.9997968077659607, "raw_logp": -0.0009233880555257201}
+{"text": "what is the interest i get from u ?", "pred": "card_payment_fee_charged", "prob": 0.6318899989128113, "margin": 0.29486021399497986, "raw_logp": -0.5409302115440369}
+{"text": "can u call the bank manager ?", "pred": "out_of_scope", "prob": 0.9975482821464539, "margin": 0.9965701103210449, "raw_logp": -0.0036529155913740396}
+{"text": "Do you offer health insurance plans?", "pred": "out_of_scope", "prob": 0.9876599907875061, "margin": 0.9792064428329468, "raw_logp": -0.01567038707435131}
+{"text": "which mutual fund should i invest in", "pred": "out_of_scope", "prob": 0.9999552965164185, "margin": 0.9999251961708069, "raw_logp": -0.0005437859217636287}
+{"text": "can i get a gold loan from you", "pred": "out_of_scope", "prob": 0.9998787641525269, "margin": 0.9998103380203247, "raw_logp": -0.0006955014541745186}
+{"text": "calculate the EMI for a 5 lakh personal loan", "pred": "out_of_scope", "prob": 0.9994101524353027, "margin": 0.9990562796592712, "raw_logp": -0.002536352491006255}
+{"text": "are there any job openings at your bank", "pred": "out_of_scope", "prob": 0.9976890087127686, "margin": 0.9969356060028076, "raw_logp": -0.01798424683511257}
+{"text": "book an appointment with a loan officer", "pred": "out_of_scope", "prob": 0.997941792011261, "margin": 0.9973801970481873, "raw_logp": -0.008101754821836948}
+{"text": "email me the details of this chat", "pred": "out_of_scope", "prob": 0.9068111777305603, "margin": 0.8539882898330688, "raw_logp": -0.11056660115718842}
+{"text": "there is a problem", "pred": "out_of_scope", "prob": 0.828400731086731, "margin": 0.6882624626159668, "raw_logp": -0.2003297209739685}
+{"text": "call me back tomorrow morning", "pred": "out_of_scope", "prob": 0.9078637361526489, "margin": 0.8217456340789795, "raw_logp": -0.1181972548365593}
+{"text": "tell me a good stock to buy", "pred": "out_of_scope", "prob": 0.9999867677688599, "margin": 0.9999790787696838, "raw_logp": -0.00026952195912599564}
+{"text": "mujhe home loan ke bare me batao", "pred": "out_of_scope", "prob": 0.9999954700469971, "margin": 0.9999939203262329, "raw_logp": -0.0007912938017398119}
+{"text": "how many employees work at your bank", "pred": "out_of_scope", "prob": 0.9998317956924438, "margin": 0.9997920989990234, "raw_logp": -0.0007273121736943722}
+{"text": "what time does the stock market close today", "pred": "out_of_scope", "prob": 0.9977256655693054, "margin": 0.9958860278129578, "raw_logp": -0.02292168326675892}
+{"text": "translate this message into hindi", "pred": "out_of_scope", "prob": 0.9999252557754517, "margin": 0.9998990893363953, "raw_logp": -0.00028930712142027915}
+{"text": "set a reminder for my EMI date", "pred": "out_of_scope", "prob": 0.8243672847747803, "margin": 0.7646265625953674, "raw_logp": -0.29741963744163513}
+{"text": "who founded this bank", "pred": "out_of_scope", "prob": 0.9994066953659058, "margin": 0.9990689754486084, "raw_logp": -0.0009163585491478443}
+{"text": "recommend a good restaurant near the branch", "pred": "out_of_scope", "prob": 0.9999525547027588, "margin": 0.9999160170555115, "raw_logp": -0.00020968270837329328}
+{"text": "does the bank charge tax on fixed deposit interest", "pred": "top_up_by_bank_transfer_charge", "prob": 0.9659287333488464, "margin": 0.9480522871017456, "raw_logp": -0.06886471807956696}
+{"text": "does your bank have an app for my smartwatch", "pred": "out_of_scope", "prob": 0.7999637722969055, "margin": 0.645812451839447, "raw_logp": -0.2903781831264496}
