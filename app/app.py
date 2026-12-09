@@ -294,7 +294,7 @@ html, body { overflow-x:hidden; }
 
 EXAMPLES = [
     "My card has not arrived yet",
-    "I want to cancle my payment",
+    "I want to cancel my payment",
     "I lost my phone , what I do now ?",
     "What's the weather like today?",
     "I was charged twice for the same purchase",
