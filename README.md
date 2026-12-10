@@ -92,12 +92,6 @@ In-scope and out-of-scope messages in the Gradio demo.
 <p align="center">
   <img src="docs/pc_twice_transaction_demo.png" width="800" alt="Transaction charged twice">
 </p>
-<p align="center">
-  <img src="docs/pc_terminate_account_demo.png" width="800" alt="Terminate account question">
-</p>
-<p align="center">
-  <img src="docs/pc_weather_demo.png" width="800" alt="Off-topic weather question rejected as out of scope">
-</p>
 
 ### Mobile
 
