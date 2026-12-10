@@ -79,15 +79,37 @@ With free generation, v1 makes 35 errors on the 400 messages, and 29 of them are
 
 ## Screenshots
 
-In-scope and out-of-scope messages in the Gradio demo, on desktop (left) and mobile (right). The two columns show different messages.
+In-scope and out-of-scope messages in the Gradio demo.
 
-| Desktop | Mobile |
-| --- | --- |
-| <img src="docs/pc_card_arrival_demo.png" width="420"> | <img src="docs/ph_card_arrival_demo.jpg" width="200"> |
-| <img src="docs/pc_lost_phone_demo.png" width="420"> | <img src="docs/ph_fail_transaction_demo.jpg" width="200"> |
-| <img src="docs/pc_twice_transaction_demo.png" width="420"> | <img src="docs/ph_payment_cancel_demo.jpg" width="200"> |
-| <img src="docs/pc_terminate_account_demo.png" width="420"> | <img src="docs/ph_look_demo.jpg" width="200"> |
-| <img src="docs/pc_weather_demo.png" width="420"> (off-topic message rejected) | <img src="docs/ph_pin_block_demo.jpg" width="200"> |
+### Desktop
+
+<p align="center">
+  <img src="docs/pc_card_arrival_demo.png" width="800" alt="Card arrival question classified as card_arrival">
+</p>
+<p align="center">
+  <img src="docs/pc_lost_phone_demo.png" width="800" alt="Lost phone question">
+</p>
+<p align="center">
+  <img src="docs/pc_twice_transaction_demo.png" width="800" alt="Transaction charged twice">
+</p>
+<p align="center">
+  <img src="docs/pc_terminate_account_demo.png" width="800" alt="Terminate account question">
+</p>
+<p align="center">
+  <img src="docs/pc_weather_demo.png" width="800" alt="Off-topic weather question rejected as out of scope">
+</p>
+
+### Mobile
+
+<p align="center">
+  <img src="docs/ph_card_arrival_demo.jpg" width="230" alt="Card arrival on mobile">
+  <img src="docs/ph_fail_transaction_demo.jpg" width="230" alt="Failed transaction on mobile">
+  <img src="docs/ph_payment_cancel_demo.jpg" width="230" alt="Payment cancel on mobile">
+</p>
+<p align="center">
+  <img src="docs/ph_look_demo.jpg" width="230" alt="Mobile layout">
+  <img src="docs/ph_pin_block_demo.jpg" width="230" alt="PIN block on mobile">
+</p>
 
 ## How it works
 
