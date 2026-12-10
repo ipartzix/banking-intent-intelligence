@@ -100,10 +100,6 @@ In-scope and out-of-scope messages in the Gradio demo.
   <img src="docs/ph_fail_transaction_demo.jpg" width="230" alt="Failed transaction on mobile">
   <img src="docs/ph_payment_cancel_demo.jpg" width="230" alt="Payment cancel on mobile">
 </p>
-<p align="center">
-  <img src="docs/ph_look_demo.jpg" width="230" alt="Mobile layout">
-  <img src="docs/ph_pin_block_demo.jpg" width="230" alt="PIN block on mobile">
-</p>
 
 ## How it works
 
