@@ -1,0 +1,41 @@
+id,text,gold,pred,prob,correct,latency_s
+2625,When can I order a disposable virtual card?,get_disposable_virtual_card,get_disposable_virtual_card,0.9933,True,1.5842
+456,Can you freeze my card it was stolen,lost_or_stolen_card,lost_or_stolen_card,0.9901,True,1.6499
+102,The exchange rates are?,exchange_rate,exchange_rate,0.9989,True,0.9785
+3043,What countries are supported?,country_support,country_support,0.9996,True,1.0443
+1129,I need to edit the personal details section of my account,edit_personal_details,edit_personal_details,0.9992,True,1.213
+1006,The app wouldn't accept my top up.,top_up_reverted,top_up_reverted,0.5768,True,1.4439
+915,What cards and currencies will suffice?,supported_cards_and_currencies,supported_cards_and_currencies,0.9715,True,1.6766
+572,Contactless isn't working for me,contactless_not_working,contactless_not_working,0.999,True,1.479
+3022,What steps do I take to verify my identity?,verify_my_identity,verify_my_identity,0.9969,True,1.2425
+419,"I need AUD not GBP, how do I change it?",exchange_via_app,exchange_via_app,0.9797,True,1.2911
+2777,Do you offer a discount on multiple currency exchanges?,exchange_charge,exchange_charge,0.9956,True,1.0056
+3039,What do I need to do to verify my identity?,verify_my_identity,verify_my_identity,0.9958,True,1.2312
+2239,Can you explain the transfer fee to me?,transfer_fee_charged,transfer_fee_charged,0.9939,True,1.4806
+356,Is there a way to top-up automatically?,automatic_top_up,automatic_top_up,0.9998,True,1.2333
+2424,I need a few more physical cards.,getting_spare_card,getting_spare_card,0.9996,True,1.5266
+1733,Why did my my transfer get declined?,declined_transfer,declined_transfer,0.999,True,1.0074
+130,You did not apply the correct exchange rate for an item that I bought.,card_payment_wrong_exchange_rate,card_payment_wrong_exchange_rate,0.9994,True,1.7775
+122,the card payment exchange rate is wrong,card_payment_wrong_exchange_rate,card_payment_wrong_exchange_rate,0.9993,True,1.6774
+383,My card stopped working,card_not_working,card_not_working,0.9967,True,1.2022
+896,What credit cards are supported?,supported_cards_and_currencies,visa_or_mastercard,0.6098,False,1.4575
+953,Where are the virtual cards located?,getting_virtual_card,getting_virtual_card,0.9967,True,1.2355
+2074,"How long does a transfer take from the point it's sent, to the point it arrives in my account?",transfer_timing,transfer_timing,0.9061,True,1.1355
+2471,Why can't I top up with a cheque?,top_up_by_cash_or_cheque,top_up_by_cash_or_cheque,0.9994,True,2.0862
+108,How do your exchange rates work?,exchange_rate,exchange_rate,0.9995,True,0.9945
+2304,My transfer appeared not to work.,failed_transfer,failed_transfer,0.8538,True,1.0461
+815,Why did I have to pay more when I do it with my card?,card_payment_fee_charged,card_payment_fee_charged,0.9971,True,1.7007
+2938,What do I do when my card is about to expire?,card_about_to_expire,card_about_to_expire,0.9989,True,1.4555
+2667,I tried to top up. Why was it denied?,top_up_failed,top_up_failed,0.9684,True,1.2334
+2878,I got my new card. How do I activate it?,activate_my_card,activate_my_card,0.9995,True,1.2423
+2238,I got charged and extra fee when I transferred money so why was I charged?,transfer_fee_charged,transfer_fee_charged,0.9994,True,1.4838
+1723,why was my transfer declined,declined_transfer,declined_transfer,0.9986,True,0.9864
+903,"I want to add money but don't know what currencies you accept, can you tell me?",supported_cards_and_currencies,supported_cards_and_currencies,0.9974,True,1.7305
+1844,I am waiting for a pending money transfer to process.,pending_transfer,pending_transfer,0.9945,True,1.0319
+2419,May I have another card?,getting_spare_card,getting_spare_card,0.9991,True,1.4359
+1142,Where can I go to update my personal profile?,edit_personal_details,edit_personal_details,0.9988,True,1.2234
+26,I think something went wrong with my card delivery as I haven't received it yet.,card_arrival,card_arrival,0.9985,True,1.2275
+654,Can you please make my top up go through as soon as possible. I really need the money and it has been pending for an hour already.,pending_top_up,pending_top_up,0.9995,True,1.3091
+2865,When will my card be activated?,activate_my_card,activate_my_card,0.9919,True,1.1784
+1736,Why was I unable to do a transfer?,declined_transfer,failed_transfer,0.9508,False,1.0088
+1396,What are the limits for disposable virtual cards?,disposable_card_limits,disposable_card_limits,0.9988,True,1.28

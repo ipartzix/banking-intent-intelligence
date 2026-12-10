@@ -19,7 +19,7 @@ GITHUB = "https://github.com/ipartzix/banking-intent-intelligence"
 OOS_LABEL = "out_of_scope"
 MAX_CHARS = 500
 MAX_MSG_TOKENS = 200
-LOW_CONF = 0.50  # retune on your 400 test messages
+LOW_CONF = 0.60  # retune on your 400 test messages
 
 PROMPT = (
     "Classify the banking customer message into one intent.\nMessage: {text}\nIntent:"
@@ -330,7 +330,4 @@ with gr.Blocks(theme=theme, css=CSS, js=FORCE_LIGHT, title="Banking Intent Class
 
 
 if __name__ == "__main__":
-    demo.queue(max_size=8).launch(
-        share=True,
-        server_name="0.0.0.0",
-    )
+    demo.queue(max_size=8).launch(server_name="0.0.0.0")
