@@ -6,6 +6,19 @@ A 0.6B-parameter model (Qwen3-0.6B + LoRA) that classifies banking customer mess
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-FFD21E?logoColor=black)
+![PEFT LoRA](https://img.shields.io/badge/PEFT-LoRA-orange)
+![Qwen3](https://img.shields.io/badge/base%20model-Qwen3--0.6B-6f42c1)
+![Gradio](https://img.shields.io/badge/Gradio-F97316?logo=gradio&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![Gemini](https://img.shields.io/badge/baseline-Gemini%203.5%20Flash--Lite-4285F4?logo=googlegemini&logoColor=white)
+![Kaggle](https://img.shields.io/badge/trained%20on-Kaggle%20T4-20BEFF?logo=kaggle&logoColor=white)
+![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
+![pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)
+
 ![Demo](docs/demo.gif)
 
 [Longer demo](docs/demo_full.gif)
@@ -127,15 +140,35 @@ The trained model is on the Hub: [ipartzix/qwen3-0.6b-banking-intent](https://hu
 uv run python app/app.py
 ```
 
-To regenerate the reported numbers from the saved score files:
+The `banking-intent` command covers the pipeline:
 
 ```bash
+# Rebuild the fixed 400-message test set
+uv run banking-intent make-testset
+
+# Score the Gemini baseline (needs GEMINI_API_KEY in .env)
+uv run banking-intent baseline
+
+# Train LoRA (needs the training extras; a GPU is recommended, I used a free Kaggle T4)
+uv sync --extra train
+uv run banking-intent train --frac 1.0 --epochs 3 --lr 2e-4 --seed 42 --out outputs/lora_100
+# v2: add the out-of-scope examples
+uv run banking-intent train --oos data/oos_train.txt --out outputs/lora_100_oos
+
+# Evaluate an adapter on the 400 test messages (free generation)
+uv run banking-intent evaluate --adapter outputs/lora_100 --name 100
+```
+
+v2 results use constrained label scoring and the out-of-scope sets, which run as modules:
+
+```bash
+uv run python -m banking_intent.eval_v2             # score v2 on test and out-of-scope sets
 uv run python -m banking_intent.summarize_v2        # v2 accuracy, OOS recall, tau rule
 uv run python -m banking_intent.threshold_analysis  # coverage vs rejection trade-off
 uv run python scripts/plot_scaling.py               # results/scaling.png
 ```
 
-Training was done on Kaggle (free T4); see `notebooks/kaggle_train.ipynb`. The Gemini baseline needs a `GEMINI_API_KEY` in `.env` and is run from `src/banking_intent/baseline.py`.
+Training was done on Kaggle (free T4); see `notebooks/kaggle_train.ipynb`.
 
 Repository layout:
 
